@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>当当网图书评论区</title>
+    <style type="text/css">
+      #div0 {
+        margin: 0 auto;
+        width: 740px;
+        height: 450px;
+        border: 1px dashed #AAAAAA;
+        padding: 50px;
+      }
+      #header {
+        height: 130px;
+      }
+      #div1 {
+        padding-top: 40px;
+        width: 150px;
+        float: left;
+        height: 340px;
+      }
+
+      #div2 {
+        float: left;
+        line-height: 2em;
+      }
+      strong {
+        font-size: 50px;
+        letter-spacing: 4px;
+        color: #FF5555;
+        text-shadow: 4px 4px 4px #008899;
+        /*文字阴影*/
+      }
+
+      aside img {
+        width: 100px;
+        margin: 5px;
+      }
+
+      .btn {
+        width: 120px;
+        height: 40px;
+        text-align: center;
+      }     
+    </style>
+    <script type="text/javascript">
+      var sum = 0; //计算评论总数
+      var oneComment = {}; //定义一个评论JSON对象	
+      localStorage.setItem("sum", sum);
+      function writeComment() {
+        //将每次输入信息形成JSON对象，并永久存入localeStorage中对象数组
+        var comments = JSON.parse(localStorage.getItem('comment')) // 之前存储
+        if (myForm.username.value != "" && myForm.mycomm.value != "" && myForm.star.value != "") {
+          // 封装1次评论信息
+          oneComment.name = myForm.username.value;
+          oneComment.content = myForm.mycomm.value;
+          oneComment.star = myForm.star.value;
+          var newdate = new Date();
+          oneComment.commtime = newdate.toLocaleString();
+          // 封装完成写入对象数组
+          if (comments == null) {
+            var comment = new Array(); // 不存在就定义 
+            comment.push(oneComment);           
+            localStorage.setItem('comment', JSON.stringify(comment)) // 转为JSO对象
+          } else {
+            // 存在就直接 push
+            comments.push(oneComment);
+            localStorage.setItem('comment', JSON.stringify(comments)); //将JS对象数组转换为JSON字符型
+          }
+
+          //累计评论次数
+          if (localStorage.sum) {
+            localStorage.sum = parseInt(localStorage.sum) + 1;
+          } else {
+            localStorage.sum = 1;
+          }
+          //输出统计评论总数
+          document.getElementById("commentSum").innerHTML = localStorage.sum;
+          // 写完评论后，清空三个域
+          myForm.username.value = "";
+          myForm.mycomm.value = "";
+          myForm.star.value = "";
+        } else {
+          alert('必须输入相关信息！！');
+        }
+      }
+
+      function queryComment() {
+        //显示所有评论内容
+        var result = "";
+        var comment = JSON.parse(localStorage.getItem('comment')) ;  // 之前存储
+        if (comment != null) {        
+          if (comment.length > 0) {
+            for (var i = 0; i < comment.length; i++) {
+              //var comment = localStorage.getItem(localStorage.key(i));
+              // comment = JSON.parse(comment);  // 将JSON格式字符型转换为JS对象           
+              result += comment[i].name + "说：\n评论内容:" + comment[i].content + "\n星级：" +
+                comment[i].star + "\n评论时间：" + comment[i].commtime;
+              result += "\n--------------------------------------------------\n";
+            }
+            document.getElementById("commmentAera").value += result;
+          }
+        } else {
+          alert('暂时没有评论信息！！');
+        }
+      }
+
+      function clearComment() {
+        var yn = confirm("确信要清除所有评论吗？");
+        if (yn) {
+          localStorage.clear();
+          document.getElementById("commmentAera").value = "";
+          document.getElementById("commentSum").innerHTML = "";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="div0">
+      <article>
+        <header id="header">
+          <img src="pro131/dangdanglogo.jpg">
+          <strong>图书评论</strong>
+        </header>
+        <div id="div1">
+          <aside id="aside">
+            <img src="pro131/vuejs.jpg" />
+            <img src="pro131/webfe.jpg" />
+          </aside>
+        </div>
+        <div id="div2">
+          <form name="myForm">
+            用户名：<input type="text" name="username" placeholder="请输入用户名" required /><br />
+            <textarea name="mycomm" rows="5" cols="80" placeholder="请说点什么吧！" required></textarea><br />
+            星级满意度(★)：
+            <input type="text" list="star" name="star" required />
+            <datalist id="star" name="stars">
+              <option value="★★★★★"></option>
+              <option value="★★★★"></option>
+              <option value="★★★"></option>
+              <option value="★★"></option>
+              <option value="★"></option>
+            </datalist>
+            <br />
+            <input class="btn" type="button" onclick="writeComment(); " value="写入图书评论 ">
+            <input class="btn" type="button" onclick="queryComment(); " value="查看历史评论 ">
+            <input class="btn" type="button" onclick="clearComment(); " value="清除历史评论 ">
+          </form>
+          评论统计:<label id="commentSum"></label>
+          <section>
+            <textarea id="commmentAera" rows="8" cols="80"></textarea>
+          </section>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

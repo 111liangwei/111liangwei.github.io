@@ -1,0 +1,284 @@
+<!--  prj_8_3.html -->
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="UTF-8">
+    <title>HAB公司行业例CSS3特效</title>
+    <style type="text/css">
+      * {
+        padding: 0px;
+        margin: 0px;
+      }
+
+      .nav-bar {
+        background: #404143 url('pro83/hablogo.png') no-repeat top left;
+        width: 100%;
+        height: 50px;
+      }
+
+      .nav {
+        padding-left: 200px;
+        list-style-type: none;
+        padding-top: 15px;
+      }
+
+      .nav li {
+        float: left;
+        width: 100px;
+        text-align: center;
+      }
+
+      .nav li a:link,
+      .nav li a:active,
+      .nav li a:visited {
+        text-decoration: none;
+        color: #FFFFFF;
+      }
+
+      .nav li a:hover {
+        text-decoration: none;
+        color: red;
+      }
+
+
+      #hab_header {
+        text-align: center;
+        margin-top: 70px;
+      }
+
+      #hab_header p {
+        font-size: 14px;
+        color: #7f7f7f;
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .hab_Search_industry_box {
+        margin-top: 60px;
+        padding-left: 40px;
+        padding-right: 40px;
+        overflow: hidden;
+      }
+
+      .hab_Search_industry_box ul {
+        margin: 0 -14px;
+        list-style: none;
+      }
+
+      .hab_Search_industry_box ul li {
+        float: left;
+      }
+
+      .hab_Search_industry_box ul li:hover .xihab_3-10 {
+        display: block;
+      }
+
+      .wrap {
+        margin-right: auto;
+        margin-left: auto;
+        width: 100%;
+        max-width: 1280px;
+      }
+
+      .bottom_hab_3-10 {
+        display: block;
+        width: 101px;
+        height: 25px;
+        border: 1px solid #fff;
+        text-align: center;
+        line-height: 23px;
+        font-size: 12px;
+        color: #fff;
+        margin: 0 auto;
+        margin-top: 30px
+      }
+
+      img {
+        transition: all 0.3s;
+        -webkit-transition: all 0.3s;
+      }
+
+      .tran_scale {
+        overflow: hidden;
+        display: block;
+      }
+
+
+      .tran_scale img {
+        transition: all 0.3s;
+        -webkit-transition: all 0.3s;
+      }
+
+      .tran_scale:hover img {
+        transform: scale(1.1, 1.1);
+        -webkit-transform: scale(1.1, 1.1);
+      }
+
+      .col-xs-12 {
+        position: relative;
+        min-height: 1px;
+        padding-left: 15px;
+        padding-right: 15px;
+        width: 100%;
+      }
+
+      .col-sm-4 {
+        width: 30.33333333%;
+        margin: 0 0.3%;
+      }
+
+      .fnt_18 {
+        font-size: 18px;
+      }
+
+      .bottom_hab_3-10:hover {
+        background: #e60012;
+        color: #fff;
+      }
+
+      .xihab_3-10 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: url('pro83/head-b1g.png');
+        display: none;
+      }
+
+      .xihab_3-10 h1 {
+        color: #fff;
+        text-align: center;
+        margin-top: 10%;
+      }
+
+      .xihab_3-10 p {
+        color: #fff;
+        margin-top: 20px;
+        padding: 0 10%;
+        overflow: hidden;
+        height: 4.6em;
+      }
+
+      .hab_m_img_1 h5 {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        background: url('pro83/head-b1g.png');
+        line-height: 45px;
+        color: #fff;
+        padding: 0 5%;
+      }
+
+      .hab_m_img_1:hover h5 {
+        display: none;
+      }
+
+      .hab_m_img_1 {
+        position: relative;
+      }
+
+      .hab_m_img_1 img {
+        width: 100%;
+      }
+
+      .ratio-img {
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav-bar">
+      <nav>
+        <ul class="nav">
+          <li>
+            <a href="#">产品技术</a>
+          </li>
+          <li>
+            <a href="#">解决方案</a>
+          </li>
+          <li>
+            <a href="#">服务</a>
+          </li>
+          <li>
+            <a href="#">HAB大学</a>
+          </li>
+          <li>
+            <a href="#">合作伙伴</a>
+          </li>
+          <li>
+            <a href="#">关于我们</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <div id="hab_header">
+      <section>
+        <h2>行业</h2>
+        <p>CFGS架构是HAB"云网融合"解决方案的核心支撑，将云计算、智慧网络、IT安全、移动化等解决方案融合贯通...</p>
+        <p>并通过软件定义与资源编排，实现IT基础设施资源自动化调度、弹性扩展、应需而动。</p>
+      </section>
+    </div>
+    <div class="hab_Search_industry_box wrap ">
+      <article>
+        <ul>
+          <li class="col-xs-12 col-sm-4">
+            <div class="hab_m_img_1 habhover tran_scale">
+              <a
+                href="#">
+                <img class="ratio-img" src="pro83/pudong.jpg" alt="" /></a>
+              <h5 class="fnt_18">服务浦东政务</h5>
+              <div class="xihab_3-10">
+                <h1 class="fnt_18">服务浦东政务</h1>
+                <p>HAB公司连续多年保持政务信息化建设领域市场份额第一，在中央部委的应用份额超过了70%,凭借对政务的理解和先进的云计算技术成为政务云最</p>
+                <a class="bottom_hab_3-10"
+                  href="#">查看更多
+                  </h4>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="col-xs-12 col-sm-4">
+            <div class="hab_m_img_1 habhover tran_scale">
+              <a
+                href="#">
+                <img class="ratio-img" src="pro83/tianjin.jpg" alt="" /></a>
+              <h5 class="fnt_18">服务天津地铁</h5>
+              <div class="xihab_3-10">
+                <h1 class="fnt_18">服务天津地铁</h1>
+                <p>HAB公司作为一家本土化、专注在交通信息化的解决方案供应商，紧跟中国交通信息化步伐，利用研发创新与交通贴身服务，为交通信息化带来更多 </p>
+                <a class="bottom_hab_3-10"
+                  href="#">查看更多
+                  </h4>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 col-sm-4">
+            <div class="hab_m_img_1 habhover tran_scale">
+              <a
+                href="#">
+                <img class="ratio-img " src="pro83/shanghai.jpg " alt=" " /></a>
+              <h5 class="fnt_18 ">服务Web技术大学</h5>
+
+              <div class="xihab_3-10 ">
+                <h1 class="fnt_18 ">服务Web技术大学</h1>
+                <p>近日成功中标“HAB公司Web技术大学SDN下一代校园网”项目，将对Web技术大学两个校区的原有核心网络进行面向SDN的下一代校园网升级改造，为一万多名在校师生提供智能化的校园网络服务。最</p>
+                <a class="bottom_hab_3-10 "
+                  href="# ">查看更多
+                  </h4>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </body>
+</html>

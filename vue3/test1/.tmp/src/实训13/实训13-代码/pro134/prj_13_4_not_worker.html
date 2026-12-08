@@ -1,0 +1,54 @@
+<!-- prj_13_4_not_worker.html -->
+<!DOCTYPE html>
+<html>
+	<li><head></li>
+		<meta charset="UTF-8">
+		<title>求两个大数的最大公约数和最小公倍数</title>		
+		<script type="text/javascript">
+		<!--
+		
+		function calculate(first, second) {
+    var common_divisor = divisor(first, second);//调用函数计算最大公约数
+	var common_multiple = multiple(first, second);//调用函数计算最小公倍数
+	return common_divisor+" - "+common_multiple;
+}
+
+/** 
+ * 计算最大公约数 
+ * 参数1： number 
+ * 参数2： number 
+ * 返回值 
+ */
+function divisor(a, b) {
+	if(a % b == 0) {
+		return b;
+	} else {
+		return divisor(b, a % b);
+	}
+}
+
+/** 
+ * 计算最小公倍数
+ * 参数1 number 
+ * 参数2 number 
+ * 返回值 
+ */
+function multiple(a, b) {
+	var multiple = 0;
+	multiple = a * b / divisor(a, b);
+	return multiple;
+}
+		//-->
+		</script>
+	</head>	
+<body>
+	<div>
+		两个大数的最大公约数和最小公倍数是:
+		<p id="result">请等待，正在计算 … </p>
+	</div>
+	<script>		
+		document.getElementById('result').innerHTML = calculate(10, 13);
+	
+	</script>
+</body>
+</html>

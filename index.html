@@ -1,66 +1,153 @@
-<!--CREATED FOR THE EVIL-->
-
-<HTML>
-<HEAD>
-	<META CHARSET="UTF-8">
-	<META NAME="description" content="自动帮你下原神">
-	<META NAME="viewport" CONTENT="WIDTH=DEVICE-WIDTH,INITIAL-SCALE=1.0"></META>
-	<META http-equiv="refresh" CONTENT="2;URL=https://autopatchcn.yuanshen.com/client_app/download/launcher/20260817103614_ioLXDt6rqSXYqxou/pcweb/yuanshen_setup_20260817.exe">
-		
-	</META>
-	<TITLE>我的作品做好了，快来一睹为快吧。</TITLE>
-	<STYLE>
-/* 		HTML,BODY{HEIGHT:100%;
-		MARGIN:0;
-		}
-		BODY{BACKGROUND:URL("屏幕截图 2026-09-09 091750.png") CENTER/COVER NO-REPEAT;
-		POSITON:RELATIVE;
-		}
-		BODY::BEFORE{CONTENT:"";
-		POSITION:FIXED;
-		INSET:0;
-		BACKGROUND-COLOR:#CCCCCC;
-		animation: BGC 10S EASE FORWARDS;
-		Z-INDEX:-1;
-		}
-		@KEYFRAMES BGC{
-			0%{background-color: #ffffff;}
-			100%{background-color: RGBA(0,0,0,0);}
-		} */
-		BODY{ANIMATION: BGCC 3S LINEAR INFINITE;}
-			
-		P{COLOR:#CCCCCC;
-			text-align: CENTER;
-			FONT-SIZE:32PX;}
-			
-		@KEYFRAMES BGCC{
-			0%{background-color:#98ecb0;}
-			25%{background-color:#4983ff;}
-			50%{background-color:#6ef1a5;}
-			75%{background-color: #232deb;}
-			100%{background-color:#98ecb0;}
-		}
-	</STYLE>
-	
-</HEAD>
-<BODY>
-	<p>张德玉老师</p>
-	<P>我还记得你</P>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</BODY>
-</HTML>
+<html>
+	<head>
+		<style>
+			*
+			{
+				padding:0;
+				margin:0;
+			}
+			body
+			{
+				display:flex;
+				position:relative;
+				height:100vh;
+				width:100%;
+			}
+			.bg
+			{
+				display:flex;
+				position:relative;
+				justify-content: center;
+				align-items: center;
+				background:#002fa7;
+				height:100%;
+				width:100%;
+			}
+			.loader
+			{
+				display:flex;
+				position:relative;
+				padding:10px;
+				margin:10px;
+			}
+			.loader span
+			{
+				position:relative;
+				display:flex;
+				justify-content: center;
+				align-items: center;
+				font-size:40px;
+				font-family:heiti;
+				height:300px;
+				width:65px;
+				margin:0 20px;
+				background:url('yundong.jpg') no-repeat;
+				background-size: 457px 417px;
+				transform-origin: center center;;
+				animation: b 1.2s linear infinite;
+			}
+			@keyframes a
+			{
+				0%
+				{
+					transform: translateX(-50%) scale(2);
+					box-shadow: 0 0 0 #3b00ff;
+					opacity: 0;
+				}
+				50%
+				{
+					box-shadow: 0 20px 50px #3b00ff;
+					transform: translateX(0) scale(1);
+					opacity: 1;
+				}
+				100%
+				{
+					transform: translateX(50%) scale(0);
+					box-shadow: 0 0 0 #3b00ff;
+					opacity: 0;
+				}
+			}
+			@keyframes b
+			{
+				0%
+				{
+					transform: translateY(-50%);
+					box-shadow: 0 0 0 #3b00ff;
+					opacity: 0;
+				}
+				50%
+				{
+					box-shadow: 0 20px 50px #3b00ff;
+					transform: translateY(0);
+					opacity: 1;
+				}
+				100%
+				{
+					transform: translateY(50%);
+					box-shadow: 0 0 0 #3b00ff;
+					opacity: 0;
+				}
+			}
+			.loader span:nth-child(1)
+			{
+				background-position:0 0;
+				animation-delay:0s;
+				
+			}
+			.loader span:nth-child(2)
+			{
+				background-position:-65px 0;
+				animation-delay:0.2s;
+			}
+			.loader span:nth-child(3)
+			{
+				background-position:-130px 0;
+				animation-delay:0.4s;
+			}
+			.loader span:nth-child(4)
+			{
+				background-position:-195px 0;
+				animation-delay:0.6s;
+			}
+			.loader span:nth-child(5)
+			{
+				background-position:-260px 0;
+				animation-delay:0.8s
+			}
+			.loader span:nth-child(6)
+			{
+				background-position:-325px 0;
+				animation-delay:1s;
+			}
+			.loader span:nth-child(7)
+			{
+				background-position:-390px 0;
+				animation-delay:1.2s;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="bg">
+			<div class="loader">
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+		</div>
+<!-- 		<script>
+			var isload=document.querySelector(".bg");
+			window.addEventListener('load',function(){
+				if(isload)
+				{
+					setTimeout(function(){
+						isload.remove();
+					},4200);
+				}
+			})
+		</script> -->
+	</body>
+</html>

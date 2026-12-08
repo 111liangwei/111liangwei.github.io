@@ -1,0 +1,85 @@
+<!-- prj_9_3.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>国债认购</title>
+    <style type="text/css">
+      fieldset {margin: 0 auto;width: 650px;height: 260px;padding: 30px;}
+      legend,input,label {font-size: 18px;margin: 5px 2px;}
+      p {text-indent: 2em;font-size: 20px;font-weight: bold;}
+      blockquote {text-align: center;}
+    </style>
+    <script type="text/javascript">
+      // 通过ID获取页面元素
+      function $(id) {return document.getElementById(id);}
+      // 通过name获取页面一组元素
+      function $name(name) {return document.getElementsByName(name);}
+      // 获取一组单选按钮中选中的单选按钮的value
+      function getRadioValue() {
+        var gzs = $name('gz');
+        for (var i = 0; i < gzs.length; i++) {
+          if (gzs[i].checked == true) {
+            return gzs[i].value;
+          }
+        }
+      }
+      
+       // 产生6位随机交易码
+      function createCode() {
+        // 第1位验证码数字不能为0,后5位可以是[1,9]之间的数字
+        // 定义两个数字集合
+        var codeset1 = new Array('1', '2', '3', '4', '5', '6', '7', '8', '9');
+        var codeset2 = new Array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+        // 产生第1位验证码数字
+        var code1 = codeset1[Math.floor(Math.random() * codeset1.length)];
+        // 循环产生后5位验证码数字
+        for (var i = 0; i <= 4; i++) {
+          code2 = codeset2[Math.floor(Math.random() * codeset2.length)]
+          code1 = code1 + code2
+        }
+        return code1;
+      }
+      // 确认后，输入验证码，正确提示交易信息，错误提示出错信息。
+      function check() {
+        var yn = confirm("确认吗？");
+        if (yn == true) {
+          var ccode = createCode()
+          var pass = prompt("请输入交易验证码" + ccode, "")
+          if (pass == null) {
+            alert('退出交易！！');
+            return;
+          } else {
+            if (pass == ccode) {
+              var msg = "认购金额：" + $("number").value;
+              alert(msg + "\n" + "国债期限利率：" + getRadioValue() + "\n交易成功！");
+            } else {
+              alert("交易验证码错误，退出！");
+            }
+          }
+        } else {
+          alert("退出交易！");
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <form action="">
+      <fieldset id="">
+        <legend align="center">国债认购</legend>
+        <p>购买国债就是认购国家借的债，即国家债券。它是国家为筹措资金而向投资者出具的书面借款凭证，承诺在一定的时期内按约定的条件，按期支付利息和到期归还本金。</p>
+        <label>国债期限：</label>
+        <input type="radio" name="gz" id="" value="一年，3.0%" checked />一年，3.0%
+        <input type="radio" name="gz" id="" value="二年，3.35%" />二年，3.35%
+        <input type="radio" name="gz" id="" value="三年，3.75%" />三年，3.75%
+        <input type="radio" name="gz" id="" value="五年，4.20%" />五年，4.20%<br>
+        <label>认购金额：</label>
+        <input type="number" name="" id="number" step="5000" min="10000" value="10000" />
+        <blockquote>
+          <input type="button" name="" id="" value="提交" onclick="check()" />
+          <input type="reset" value="重置">
+        </blockquote>
+      </fieldset>
+    </form>
+  </body>
+</html>

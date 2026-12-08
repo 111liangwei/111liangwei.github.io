@@ -1,0 +1,248 @@
+<!-- prj_5_2.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Web前端开发技术 、HTML5、CSS、JavaScript" />
+    <meta name="description" content="运用HTML、CSS、JavaScript三大技术实现课程教学展示网站" />
+    <title>Web前端开发技术课程网站</title>
+    <link rel="stylesheet" type="text/css" href="pro52/link-5-2.css" />
+    <style type="text/css">
+      * {
+        padding: 0;
+        margin: 0;
+      }
+
+      #container {
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      a span {
+        font-size: 22px;
+        padding: 0 5px;
+      }
+
+      ul a:link,
+      ul a:visited,
+      ul a:active {
+        color: white;
+        text-decoration: none;
+      }
+
+      .main {
+        margin: 0 auto;
+        padding: 20px auto;
+        width: 1200px;
+        height: 410px;
+        text-align: center;        
+      }
+      #title {
+        width: 100%;
+        height: 60px;
+        text-align: center;
+      }
+
+      #title h1 {
+        color: #8B0000;
+        font-family: 黑体;
+        font-size: 28px;
+        padding-top: 16px;
+      }
+
+      h1 a:visited,
+      h1 a:link,
+      h1 a:active {
+        color: #8B0000;
+        text-decoration: none;
+      }
+
+      h1 a:hover {
+        text-decoration: underline;
+        color: #8B0000;
+      }
+
+      #left,
+      #right {
+        display: inline-block;
+        width: 560px;
+        height: 350px;
+        float: left;
+        text-align: center;
+        padding: 10px;
+        /* background-color: #008899; */
+      }
+
+      #right ul li a {
+        text-decoration: none;
+        color: black;
+        font-size: 22px;
+        padding: 5px 5px;
+        float: left;
+        width: 150px;
+      }
+
+      #right ul li a:hover {
+        background-color: #F1F2F3;
+      }
+
+      #right ul {
+        text-align: left;
+        padding-left: 50px;
+        list-style-type: none;
+      }
+
+      h3 {
+        clear: both;
+        height: 60px;
+        font-size: 28px;
+        padding-top: 15px;
+        color: red;
+      }
+
+      .red {
+        color: red;
+        font-size: 24px;
+      }
+
+      .source ul {
+        display: inline-block;
+        text-align: center;
+      }
+
+      .source ul li {
+        display: inline-block;
+        background-color: #006E38;
+      }
+
+      #footer {
+        width: 100%;
+        margin: 0 auto;
+        clear: both;
+        text-align: center;       
+        font-size: 20px;
+        line-height: 40px;
+      }
+    </style>
+
+  </head>
+  <body>
+    <div id="container" class="">
+      <div id="header" class="">
+        <div class="bd-link">
+          <a href="http://i.mooc.chaoxing.com/space/index?t=1631662382469" target="_blank">
+            <img class="bd-link1" src="pro52/fanya-logo.jpg"></a>
+          <a href="https://www.xueyinonline.com/detail/218878810" target="_blank">
+            <img class="bd-link2" src="pro52/xueying-logo.jpg"></a>
+        </div>
+        <script type="text/javascript">
+          function changeHeight() {
+            // $("nav").style.height = '154px';
+            $("header").style.height = '455px';
+
+          }
+
+          function returnHeight() {
+            // $("nav").style.height = '77px';
+            $("header").style.height = '378px';
+          }
+
+          function $(id) {
+            return document.getElementById(id)
+          }
+        </script>
+        <div id="nav">
+          <div class="navmenu">
+            <ul>
+              <li><a href="#">首页</a></li>
+              <li onmouseover="changeHeight()" onmouseout="returnHeight()">
+                <a href="#">HTML基础<span class="rotate">♤</span></a>
+                <div class="submenu">
+                  <ul>
+                    <li><a href="">文本、段落与列表</a></li>
+                    <li><a href="">超链接与浮动框架</a></li>
+                    <li><a href="">图像与多媒体文件</a></li>
+                    <li><a href="">表格与表单</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li onmouseover="changeHeight()" onmouseout="returnHeight()">
+                <a href="#">CSS<span class="rotate">♤</span></a>
+                <div class="submenu">
+                  <ul>
+                    <li><a href="">CSS基础</a></li>
+                    <li><a href="">DIV+SPAN</a></li>
+                    <li><a href="">CSS样式属性</a></li>
+                    <li><a href="">DIV+CSS页面布局</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li onmouseover="changeHeight()" onmouseout="returnHeight()">
+                <a href="#">JavaScript<span class="rotate">♤</span></a>
+                <div class="submenu">
+                  <ul>
+                    <li><a href="">JavaScript基础</a></li>
+                    <li><a href="">事件分析</a></li>
+                    <li><a href="">DOM与BOM</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li onmouseover="changeHeight()" onmouseout="returnHeight()">
+                <a href="#">HTML5&CSS3基础<span class="rotate">♤</span></a>
+                <div class="submenu">
+                  <ul>
+                    <li><a href="">HTML5基础</a></li>
+                    <li><a href="">CSS3转换</a></li>
+                    <li><a href="">CSS3过渡</a></li>
+                    <li><a href="">CSS3动画</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li onmouseover="changeHeight()" onmouseout="returnHeight()">
+                <a href="#">HTML5高级应用<span class="rotate">♤</span></a>
+                <div class="submenu">
+                  <ul>
+                    <li><a href="">Web Storage</a></li>
+                    <li><a href="">Canvas</a></li>
+                    <li><a href="">Web Worker</a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="main">
+        <div id="title">
+          <h1><a href="#">《Web前端开发技术》教材获中国大学出版社图书奖优秀教材奖</a></h1>
+        </div>
+        <div id="left">
+          <img src="pro52/book3.jpg" width="600px" height="350px">
+        </div>
+        <div id="right">
+          <h3> 网络教学平台 </h3>
+          <ul>
+            <li><a href="http://i.mooc.chaoxing.com"><span class="red">♡</span>泛雅平台</a></li>
+            <li><a href="https://www.xueyinonline.com/"><span class="red">♡</span>学银在线</a></li>
+            <li><a href="https://www.wqketang.com/"><span class="red">♡</span>文泉课堂</a></li>
+          </ul>
+          <h3>课程资源</h3>
+          <ul id="source">
+            <li><a href="#"><span class="red">☼</span>新形态教材</a></li>
+            <li><a href="#"><span class="red">☼</span>教学大纲</a></li>
+            <li><a href="#"><span class="red">☼</span>教学PPT</a></li>
+            <li><a href="#"><span class="red">☼</span>教学视频</a></li>
+            <li><a href="#"><span class="red">☼</span>实训视频</a></li>
+            <li><a href="#"><span class="red">☼</span>习题与答案</a></li>
+            <li><a href="#"><span class="red">☼</span>试卷库</a></li>
+            <li><a href="#"><span class="red">☼</span>习题作业库</a></li>
+          </ul>
+        </div>
+        <div id="footer" class="">
+          <hr color="#BC0000">
+          <p>Web前端开发技术联盟，Copyright &copy;2020-2025 版权所有。</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

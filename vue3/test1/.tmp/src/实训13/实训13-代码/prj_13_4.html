@@ -1,0 +1,26 @@
+<!-- prj_13_4.html 工作线程-->
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>求两个大数的最大公约数和最小公倍数</title>
+	</head>
+	<body>
+		<div>
+			<h2>两个大数的最大公约数和最小公倍数是:</h2>
+			<p id="result">请等待，正在计算 … </p>
+		</div>
+		<script>
+			var worker = new Worker('pro134/prj_13_4_worker.js');
+			var number = {
+				first: 347734080,
+				second: 3423744400
+			};
+			worker.postMessage(number);
+			worker.onmessage = function(event) {
+			document.getElementById('result').innerHTML += event.data;
+			};
+		</script>
+	</body>
+
+</html>

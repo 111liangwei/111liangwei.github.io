@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genshin</title>
+<style>
+  body{margin:0;background:#111;font-family:sans-serif}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,150px);grid-auto-rows:150px;gap:0;grid-auto-flow:dense}
+  .grid img{width:100%;height:100%;object-fit:cover;cursor:pointer;background:#222;position:relative;transition:transform .2s ease}
+  .grid img.big{grid-column:span 2;grid-row:span 2}
+  .grid img.huge{grid-column:span 3;grid-row:span 3}
+  .grid img:hover{transform:scale(1.02);z-index:2}   /* hover 略微放大，z-index 防被邻图遮挡；点击仍看大图 */
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  #lb.show{display:flex}
+  #lb img{max-width:92vw;max-height:92vh;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<div id="lb"><img id="lbImg" src="" alt=""></div>
+<script>
+  const FILES=[
+    "img-genshin/0.webp",
+    "img-genshin/1.webp",
+    "img-genshin/2.png",
+    "img-genshin/3.webp",
+    "img-genshin/4.webp",
+    "img-genshin/5.webp",
+    "img-genshin/6.webp",
+    "img-genshin/7.webp",
+    "img-genshin/8.webp",
+    "img-genshin/9.webp",
+    "img-genshin/10.webp",
+    "img-genshin/11.webp",
+    "img-genshin/12.webp",
+    "img-genshin/13.webp",
+    "img-genshin/14.webp",
+    "img-genshin/15.webp",
+    "img-genshin/16.webp",
+    "img-genshin/17.webp",
+    "img-genshin/18.webp",
+    "img-genshin/19.webp",
+    "img-genshin/20.webp",
+    "img-genshin/21.webp",
+    "img-genshin/22.webp",
+    "img-genshin/23.webp",
+    "img-genshin/24.webp",
+    "img-genshin/25.webp",
+    "img-genshin/26.webp",
+    "img-genshin/27.webp",
+    "img-genshin/28.webp",
+    "img-genshin/29.webp",
+    "img-genshin/30.webp",
+    "img-genshin/31.webp",
+    "img-genshin/32.webp",
+    "img-genshin/33.webp",
+    "img-genshin/34.webp",
+    "img-genshin/35.webp",
+    "img-genshin/36.webp",
+    "img-genshin/37.webp",
+    "img-genshin/38.webp",
+    "img-genshin/39.webp",
+    "img-genshin/40.webp",
+    "img-genshin/41.webp",
+    "img-genshin/42.webp",
+    "img-genshin/43.webp",
+    "img-genshin/44.webp",
+    "img-genshin/45.webp",
+    "img-genshin/46.webp",
+    "img-genshin/47.webp",
+    "img-genshin/48.webp",
+    "img-genshin/49.webp"
+  ];
+  const grid=document.getElementById('grid'), lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg');
+  let seed=20260920;                                 // 固定种子：大小分布看似随机，但每次打开布局一致
+  const rnd=()=>{ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
+  FILES.forEach((src,i)=>{
+    const img=new Image();
+    img.src=src; img.alt=`genshin ${i}`; img.loading='lazy';
+    const r=rnd();
+    if(r < 0.05) img.classList.add('huge');          // 约5% 超大(450x450)
+    else if(r < 0.28) img.classList.add('big');      // 约23% 大(300x300)
+    img.addEventListener('click',()=>{ lbImg.src=img.src; lb.classList.add('show'); });
+    grid.appendChild(img);
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('show'));
+</script>
+</body>
+</html>

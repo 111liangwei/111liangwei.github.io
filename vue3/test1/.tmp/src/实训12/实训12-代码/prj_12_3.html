@@ -1,0 +1,190 @@
+<!-- prj_12_3.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>自行设计轮播图</title>
+    <style type="text/css">
+      /*标题样式*/
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      p {
+        text-align: center;
+        font-size: 25px;
+      }
+
+      .imgBox {
+        width: 700px;
+        height: 320px;
+        margin: 0 auto;
+        position: relative;
+        text-align: cneter;
+				overflow: hidden;
+      }
+
+      .imgBox img {
+        width: 700px;
+        height: 320px;
+        margin: 0 auto;	
+				
+      }
+      .box {list-style-type: none;}
+      .img1 {
+        display: block;
+      }
+
+      .img2,
+      .img3,
+      .img4,
+      .img5 {
+        display: none;
+			}
+
+      #prev {
+        width: 95px;
+        height: 95px;
+        background: url(pro123/left-right.jpg) no-repeat 0px -80px;
+        position: absolute;
+        top: 115px;
+        left: 0px;
+        z-index: 1000;
+        opacity: 0.2;
+      }
+
+      #next {
+        width: 95px;
+        height: 95px;
+        background: url(pro123/left-right.jpg) no-repeat -165px -80px;
+        position: absolute;
+        top: 115px;
+        right: 0px;
+        z-index: 1000;
+        opacity: 0.2;
+      }
+
+      #prev:hover,#next:hover {opacity: 0.7;}
+
+      #circlebutton {
+        position: absolute;
+        bottom: 20px;
+        left: 260px;
+        list-style-type: none;
+        text-align: center;
+      }
+
+      #circlebutton li {
+        margin-left: 10px;
+        float: left;
+      }
+
+      /* 设置圆点按钮样式，圆角边框 */
+      #circlebutton li div {
+        width: 20px;
+        height: 20px;
+        background: #DDDDDD;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: center;
+        vertical-align: middle;
+      }
+
+     
+    </style>
+  </head>
+  <body>
+    <p>简易轮播图设计</p>
+    <div class="imgBox">
+      <!-- 轮播图箭头事件处理 -->
+      <div id="prev"></div>
+      <div id="next"></div>
+      <!-- 图像轮播区 -->
+      <ul class="box">
+        <li><img class="img-slide img1" src="pro123/s1.jpg" alt="1"> </li>
+        <li><img class="img-slide img2" src="pro123/s2.jpg" alt="2"></li>
+        <li><img class="img-slide img3" src="pro123/s3.jpg" alt="3"></li>
+        <li><img class="img-slide img4" src="pro123/s4.jpg" alt="3"></li>
+        <li><img class="img-slide img5" src="pro123/s5.jpg" alt="3"></li>
+      </ul>
+      <!-- 数字与图像同步切换 -->
+      <ul id="circlebutton">
+        <li>
+          <div class="divEle" style="background: #FF0000;">1</div>
+        </li>
+        <li>
+          <div class="divEle">2</div>
+        </li>
+        <li>
+          <div class="divEle">3</div>
+        </li>
+        <li>
+          <div class="divEle">4</div>
+        </li>
+        <li>
+          <div class="divEle">5</div>
+        </li>
+      </ul>
+    </div>
+    <script type="text/javascript">
+      var index = 0;
+      // 获取页面上相关元素
+      var divCon = document.getElementsByClassName("divEle"); //所有圆点
+      var imgEle = document.getElementsByClassName("img-slide"); //所有图像
+      var divPrev = document.getElementById("prev"); //左剪头
+      var divNext = document.getElementById("next"); // 右箭头
+      // 圆点上鼠标盘旋时，切换图像
+      for (var i = 0; i < divCon.length; i++) {
+        divCon[i].index = i;
+        divCon[i].onmouseover = function() {
+          if (index == this.index){return;} 
+          index = this.index;
+          changeImg();
+          clearInterval(change1);
+        }
+      }
+      // 自动轮播
+      function autoChangeImg() {
+        index++; //改变序号
+        changeImg(); //改变当前序号的图像的display:block,其余为none
+      }
+      //设置定时器，每隔3秒切换一张图片
+      var change1 = setInterval(autoChangeImg, 3000);
+      // 设置每个图像的默认样式为不显示，将指定index序号的图像设置为block
+      function changeImg() {
+        if (index >= imgEle.length) {
+          index = 0;
+        }
+        for (var i = 0; i < imgEle.length; i++) {
+          imgEle[i].style.display = 'none';
+          divCon[i].style.background = "#DDDDDD";
+        }
+        imgEle[index].style.display = 'block';
+				divCon[index].style.background = "#FF0000";
+      }
+      
+      // 左右剪头控制滚动      
+      divPrev.onclick = function() {
+        clearInterval(change1);
+        if (index > 0) {index--} else {index = 4;}
+        changeImg();  // 渲染指定的图像
+      };
+      divNext.onclick = function() {
+        clearInterval(change1);
+        if (index >= 4) {index = 0;} else {index++;}
+        changeImg(); // 渲染指定的图像
+      };
+      // 左右剪头鼠标盘旋时，停止滚动
+      divNext.onmouseover = function() {clearInterval(change1);}
+      divPrev.onmouseover = function() {clearInterval(change1);}
+      // 左右剪头鼠标移出时，恢复滚动
+      divPrev.onmouseout = function() {
+        change1 = setInterval(autoChangeImg, 3000);
+      }
+      divNext.onmouseout = function() {
+        change1 = setInterval(autoChangeImg, 3000);
+      }
+    </script>
+  </body>
+</html>

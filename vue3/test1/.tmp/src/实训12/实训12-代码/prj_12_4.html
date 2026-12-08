@@ -1,0 +1,54 @@
+<!-- prj_12_4.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>列表框图像浏览器</title>
+    <style type="text/css">
+      #div0 {text-align: center;margin: 0 auto;
+        border: 1px solid #020202;padding: 20px;width: 650px;}
+      #left,#right {margin: 10px 10px;text-align: center;
+        display: inline-block;vertical-align: middle;}
+      #left{width: 120px;}
+      /* 定义图像显示大小的系列类样式 */
+      .img-3 {width: 150px;}  /* 缩小50%显示 */
+      .img-2 {width: 300px;}  /* 原倍数显示 */
+      .img-1 {width: 450px;}  /* 放大150%显示 */
+    </style>
+    <script type="text/javascript">
+      // 通过ID获取页面元素
+      function $(id) {return document.getElementById(id);}
+      // 动态形成图像文件名并修改图像标记的src
+      function showImg(oSel) {
+        var str = oSel.value;
+        if (str != "") {
+          $("pic").src = str;
+        }
+      }
+      // 标记动态添加类属性
+      function addClass(className) {$("pic").className = className;}
+    </script>
+  </head>
+  <body>
+    <div id="div0">
+      <div id="left" class="">
+        <h3>图像浏览</h3>
+        <hr color="#006600">
+        <h4>显示比例：</h4>
+        <input type="radio" name="scale"  onclick="addClass('img-1')" />150%<br>
+        <input type="radio" name="scale" checked onclick="addClass('img-2')" />100%<br>
+        <input type="radio" name="scale"  onclick="addClass('img-3')" />50%<br>
+        <h4>图像浏览器</h4>
+        <select id="sel" onchange="showImg(this)">
+          <option value="" disabled="disabled">选择图像</option>
+          <option value="pro124/img1.jpg" selected>都市树木1</option>
+          <option value="pro124/img2.jpg">卡通图片2</option>
+          <option value="pro124/img3.jpg">卡通图片3</option>
+        </select>
+      </div>
+      <div id="right">
+        <p><img id="pic" src="pro124/img1.jpg" /></p>
+      </div>
+    </div>
+  </body>
+</html>

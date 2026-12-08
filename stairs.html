@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七级阶梯</title>
+<style>
+  html,body{margin:0;height:100%;font-family:kaiti,"STKaiti",serif;color:#fff}
+  body{display:flex;background:transparent}
+  #game{flex:1;position:relative;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  #panel{width:230px;padding:14px 12px;background:rgba(0,0,0,.5);overflow:auto}
+  #panel h3{font-size:15px;margin:0 0 10px;letter-spacing:2px;opacity:.6}
+  #panel a{display:none;padding:6px 10px;margin:4px 0;color:#fff;text-decoration:none;font-size:15px;
+           border-left:3px solid #5af;background:rgba(255,255,255,.07);border-radius:0 5px 5px 0}
+  #panel a.show{display:block}
+  #panel a:hover{background:rgba(120,200,255,.25)}
+</style>
+</head>
+<body>
+  <div id="game"><canvas id="cv"></canvas></div>
+  <div id="panel">
+    <h3>七日记</h3>
+    <a class="lk" href="genshin.html">第一日</a>
+    <a class="lk" href="genshin.html">第二日</a>
+    <a class="lk" href="genshin.html">第三日</a>
+    <a class="lk" href="genshin.html">第四日</a>
+    <a class="lk" href="genshin.html">第五日</a>
+    <a class="lk" href="genshin.html">第六日</a>
+    <a class="lk" href="genshin.html">第七日</a>
+  </div>
+<script>
+  const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  const links=[...document.querySelectorAll('#panel .lk')];
+  const STEP=7.99, G=0.5, JUMP=-7.99, SPEED=2.6;
+  let W=0,H=0, px=20, py=0, pw=22, ph=28, vx=0, vy=0, onGround=false;
+  const groundY=()=>H-24;
+  const SH=()=>(H-30)/STEP;                       // 每级台阶高度
+  const SW=()=>W/(STEP+1);                          // 每级宽度（多留一列纯地板给起点）
+  function steps(){
+    const gy=groundY(), sh=SH(), sw=SW(), arr=[];
+    for(let k=1;k<=STEP;k++){                        // 每级是只高一档、互相叠放的实心方块
+      const top=gy-k*sh, bottom=gy-(k-1)*sh;
+      arr.push({x:k*sw, y:top, w:sw, h:bottom-top});
+    }
+    return arr;
+  }
+  function resize(){ const r=cv.parentElement.getBoundingClientRect(); cv.width=r.width; cv.height=r.height; W=cv.width; H=cv.height; py=groundY()-ph; }
+  resize(); addEventListener('resize',resize);
+
+  const keys={};
+  addEventListener('keydown',e=>{ if('wasdWASD'.includes(e.key)){ keys[e.key.toLowerCase()]=true; e.preventDefault(); } });
+  addEventListener('keyup',  e=>{ if('wasdWASD'.includes(e.key)){ keys[e.key.toLowerCase()]=false; } });
+
+  const aabb=(ax,ay,aw,ah, r)=> ax<r.x+r.w && ax+aw>r.x && ay<r.y+r.h && ay+ah>r.y;   // 接收矩形对象，避免参数错配
+  function curLevel(){ const lv=1+Math.floor((groundY()-(py+ph))/SH()); return Math.max(1,Math.min(STEP,lv)); }
+  function updateLinks(lv){ links.forEach((a,i)=>a.classList.toggle('show', i<lv)); }
+
+  function physics(){
+    const st=steps();
+    // —— 水平：仅拦真正的侧面穿透 ——
+    // 用 ph-1 排除“脚正好踩在台阶顶面”的 1px 接触，否则站在顶面移动会被误推回
+    px += vx;
+    for(const r of st){
+      // 仅当脚底明显低于该块顶面（真正撞到竖墙）才水平推回；落顶瞬间（脚底贴近顶面）交给垂直判定
+      if(aabb(px, py, pw, ph-1, r) && py+ph - r.y > 4){ px = vx>0 ? r.x-pw : r.x+r.w; vx=0; }
+    }
+    px = Math.max(0, Math.min(W-pw, px));
+    // —— 垂直：重力 + 落到台阶顶面/地面 ——
+    vy += G; if(vy>6) vy=6;
+    py += vy;
+    onGround=false;
+    for(const r of st){
+      if(aabb(px, py, pw, ph, r)){
+        if(vy>0){ py=r.y-ph; vy=0; onGround=true; }       // 落到台阶顶面
+        else if(vy<0){ py=r.y+r.h; vy=0; }                // 头撞台阶底
+      }
+    }
+    const gy=groundY();                                    // 地面兜底（第1级高度为0，需单独处理）
+    if(py+ph > gy){ py=gy-ph; if(vy>0) vy=0; onGround=true; }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const sh=SH(), sw=SW();
+    for(let k=1;k<=STEP;k++){
+      const top=groundY()-k*sh, x0=k*sw;
+      ctx.fillStyle   = k%2 ? 'rgba(90,170,255,.22)' : 'rgba(120,200,255,.16)';
+      ctx.fillRect(x0, top, sw, groundY()-top);
+      ctx.strokeStyle = 'rgba(255,255,255,.22)';
+      ctx.strokeRect(x0, top, sw, groundY()-top);
+    }
+    ctx.fillStyle='#ffd54a'; ctx.fillRect(px,py,pw,ph);
+    ctx.fillStyle='#222'; ctx.fillRect(px+5,py+7,3,3); ctx.fillRect(px+pw-8,py+7,3,3);
+  }
+
+  function loop(){
+    vx = (keys['d']?SPEED:0) - (keys['a']?SPEED:0);
+    if(keys['w'] && onGround) vy=JUMP;
+    physics();
+    updateLinks(curLevel());
+    draw();
+    requestAnimationFrame(loop);
+  }
+  updateLinks(1);
+  loop();
+</script>
+</body>
+</html>
