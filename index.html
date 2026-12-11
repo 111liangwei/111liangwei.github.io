@@ -1,153 +1,1053 @@
+<!DOCTYPE html>
 <html>
-	<head>
-		<style>
-			*
-			{
-				padding:0;
-				margin:0;
-			}
-			body
-			{
-				display:flex;
-				position:relative;
-				height:100vh;
-				width:100%;
-			}
-			.bg
-			{
-				display:flex;
-				position:relative;
-				justify-content: center;
-				align-items: center;
-				background:#002fa7;
-				height:100%;
-				width:100%;
-			}
-			.loader
-			{
-				display:flex;
-				position:relative;
-				padding:10px;
-				margin:10px;
-			}
-			.loader span
-			{
-				position:relative;
-				display:flex;
-				justify-content: center;
-				align-items: center;
-				font-size:40px;
-				font-family:heiti;
-				height:300px;
-				width:65px;
-				margin:0 20px;
-				background:url('yundong.jpg') no-repeat;
-				background-size: 457px 417px;
-				transform-origin: center center;;
-				animation: b 1.2s linear infinite;
-			}
-			@keyframes a
-			{
-				0%
-				{
-					transform: translateX(-50%) scale(2);
-					box-shadow: 0 0 0 #3b00ff;
-					opacity: 0;
-				}
-				50%
-				{
-					box-shadow: 0 20px 50px #3b00ff;
-					transform: translateX(0) scale(1);
-					opacity: 1;
-				}
-				100%
-				{
-					transform: translateX(50%) scale(0);
-					box-shadow: 0 0 0 #3b00ff;
-					opacity: 0;
-				}
-			}
-			@keyframes b
-			{
-				0%
-				{
-					transform: translateY(-50%);
-					box-shadow: 0 0 0 #3b00ff;
-					opacity: 0;
-				}
-				50%
-				{
-					box-shadow: 0 20px 50px #3b00ff;
-					transform: translateY(0);
-					opacity: 1;
-				}
-				100%
-				{
-					transform: translateY(50%);
-					box-shadow: 0 0 0 #3b00ff;
-					opacity: 0;
-				}
-			}
-			.loader span:nth-child(1)
-			{
-				background-position:0 0;
-				animation-delay:0s;
-				
-			}
-			.loader span:nth-child(2)
-			{
-				background-position:-65px 0;
-				animation-delay:0.2s;
-			}
-			.loader span:nth-child(3)
-			{
-				background-position:-130px 0;
-				animation-delay:0.4s;
-			}
-			.loader span:nth-child(4)
-			{
-				background-position:-195px 0;
-				animation-delay:0.6s;
-			}
-			.loader span:nth-child(5)
-			{
-				background-position:-260px 0;
-				animation-delay:0.8s
-			}
-			.loader span:nth-child(6)
-			{
-				background-position:-325px 0;
-				animation-delay:1s;
-			}
-			.loader span:nth-child(7)
-			{
-				background-position:-390px 0;
-				animation-delay:1.2s;
-			}
-		</style>
-	</head>
-	<body>
-		<div class="bg">
-			<div class="loader">
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-				<span></span>
-			</div>
+<head>
+	<title>天球</title>
+	<style>
+	:root
+	{
+		/* 暗色主题语义令牌 */
+		--surface:#141414;        /* 页面底 */
+		--surface-raised:#1f1f1f; /* 卡片/弹窗 */
+		--surface-sunken:#000;    /* 凹陷区/输入底 */
+		--surface-muted:#282828;  /* 悬停/激活 */
+		--ink:#fafafa;            /* 主文字 */
+		--ink-secondary:#b3b3b3;
+		--ink-tertiary:#8a8a8a;
+		--ink-inverse:#191919;
+		--line:#383838;           /* 分隔线 */
+		/* 信号黄：唯一强调色 */
+		--signal:#fffa00;
+		--signal-pressed:#eeea00;
+		--signal-deep:#e6de01;
+		--signal-rgb:255,250,0;
+		/* 语义状态色（暗色档） */
+		--danger:#f74040;
+		/* 语义别名 */
+		--bg:var(--surface);--panel:var(--surface-raised);--panel-2:var(--surface-sunken);
+		--cyan:var(--signal);--cyan-dim:rgba(var(--signal-rgb),.28);
+		--amber:var(--signal);--red:var(--danger);
+		--text:var(--ink);--dim:var(--ink-tertiary);
+		/* 字体角色：中文黑体=阅读，英文=结构，数字等宽 */
+		--font-sans:'HarmonyOS Sans SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+		--font-display:'Archivo','Montserrat',sans-serif;
+		--font-latin:'Outfit','Urbanist',sans-serif;
+		--font-tech:'Space Grotesk',Consolas,monospace;
+		--mono:var(--font-tech);--sans:var(--font-sans);
+		/* 动效：短、硬、不弹跳 */
+		--dur-fast:200ms;--dur-base:300ms;--dur-slow:400ms;
+		--ease-standard:ease;--ease-emphasis:ease-in-out;--ease-exit:ease-out;
+		--rail-w:72px;
+	}
+	*,*::before,*::after{padding:0;margin:0;box-sizing:border-box;}
+	html{scroll-behavior:smooth;}
+	body
+	{
+		background:var(--bg);
+		color:var(--text);
+		font-family:var(--sans);
+		min-height:100vh;
+		overflow-x:hidden;
+	}
+	::selection{background:var(--signal);color:var(--ink-inverse);}
+
+	/* 开机遮罩 */
+	.boot
+	{
+		position:fixed;inset:0;z-index:100;
+		background:var(--surface);
+		display:flex;flex-direction:column;align-items:center;justify-content:center;
+		clip-path:inset(0 0 0 0);
+		transition:clip-path 600ms cubic-bezier(1,0,.7,1) 1.7s;
+	}
+	.boot.done{clip-path:inset(0 0 100% 0);pointer-events:none;visibility:hidden;transition:clip-path 600ms cubic-bezier(1,0,.7,1) 1.7s,visibility 0s linear 2.3s;}
+	.boot::before,.boot::after
+	{
+		content:'';position:absolute;left:8vw;right:8vw;height:1px;background:var(--line);
+	}
+	.boot::before{top:12vh;}
+	.boot::after{bottom:12vh;}
+	.boot-mark
+	{
+		font:800 clamp(30px,6vw,66px)/1 var(--font-display);
+		letter-spacing:clamp(8px,2vw,18px);
+		color:var(--cyan);
+	}
+	.boot-sub{margin-top:16px;font:11px var(--mono);letter-spacing:6px;color:var(--dim);text-align:center;padding:0 16px;}
+	.boot-bar{margin-top:28px;width:min(340px,64vw);height:2px;background:var(--line);overflow:hidden;}
+	.boot-bar i{display:block;height:100%;width:0;background:var(--cyan);animation:bootLoad 1.7s ease forwards;}
+	.boot-pct{margin-top:10px;font:10px var(--mono);letter-spacing:2px;color:var(--cyan);}
+	@keyframes bootLoad{to{width:100%;}}
+
+	/* 顶栏 */
+	.hud
+	{
+		position:relative;z-index:20;
+		display:flex;align-items:center;justify-content:space-between;
+		height:68px;padding:0 clamp(16px,3vw,40px) 0 calc(var(--rail-w) + 24px);
+		border-bottom:1px solid var(--line);
+		background:rgba(20,20,20,.88);
+		-webkit-backdrop-filter:blur(8px);
+		backdrop-filter:blur(8px);
+	}
+	.hud::after
+	{
+		content:'';position:absolute;left:0;bottom:-1px;height:1px;width:180px;
+		background:linear-gradient(90deg,var(--cyan),transparent);
+	}
+	.hud-logo{display:flex;align-items:center;gap:12px;font:500 19px var(--font-latin);letter-spacing:6px;color:var(--text);white-space:nowrap;}
+	.hud-logo .glyph
+	{
+		width:26px;height:26px;
+		display:grid;place-items:center;color:var(--cyan);font-size:13px;
+	}
+	.hud-logo b{color:var(--cyan);font-weight:400;}
+	.hud-stats{display:flex;gap:clamp(14px,3vw,38px);}
+	.stat{display:flex;flex-direction:column;align-items:flex-end;min-width:72px;}
+	.stat-k{font:9px var(--mono);letter-spacing:2px;color:var(--dim);}
+	.stat-v{font:500 15px var(--font-tech);font-variant-numeric:tabular-nums;color:var(--cyan);min-width:80px;text-align:right;transition:color var(--dur-fast) var(--ease-standard);}
+	.stat-v.amber{color:var(--signal-deep);}
+
+	/* 左侧导轨 */
+	.rail
+	{
+		position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);z-index:30;
+		border-right:1px solid var(--line);background:var(--panel-2);
+		display:flex;flex-direction:column;align-items:center;
+		padding-top:96px;gap:8px;
+	}
+	.rail::before
+	{
+		content:'';position:absolute;top:68px;left:0;right:0;height:1px;background:var(--line);
+	}
+	.rail-mark
+	{
+		position:absolute;top:20px;left:0;right:0;text-align:center;
+		font:700 13px var(--mono);letter-spacing:2px;color:var(--cyan);
+	}
+	.rail-mark small{display:block;font:8px var(--mono);letter-spacing:1px;color:var(--dim);margin-top:4px;}
+	.rail-item
+	{
+		display:flex;align-items:center;gap:10px;
+		width:100%;padding:14px 0;justify-content:center;
+		font:10px var(--mono);letter-spacing:2px;color:var(--dim);
+		cursor:pointer;position:relative;
+		transition:color .3s,background .3s;
+	}
+	.rail-item .no{font-size:13px;color:var(--dim);transition:color .3s;}
+	.rail-item::before
+	{
+		content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;
+		background:transparent;transition:background var(--dur-fast) var(--ease-standard);
+	}
+	.rail-item.active,.rail-item.active .no{color:var(--signal);}
+	.rail-item.active::before{background:var(--signal);}
+	.rail-foot{margin-top:auto;margin-bottom:18px;font:8px var(--mono);letter-spacing:1px;color:var(--dim);writing-mode:vertical-rl;}
+
+	/* 主区与进场 */
+	main{margin-left:var(--rail-w);position:relative;z-index:10;height:calc(100vh - 68px);overflow:hidden;}
+	.stage{position:relative;height:100%;overflow:hidden;transition:transform var(--dur-slow) var(--ease-emphasis);}
+	/* 三主屏：终末地黄黑强调色（局部覆盖，不影响顶栏/导轨/开机页/footer） */
+	.hero,.console
+	{
+		--cyan:var(--signal);
+		--cyan-dim:rgba(var(--signal-rgb),.3);
+	}
+	/* 进场：短促硬朗，位移 8px（规范 --motion-shift-lg），300ms ease-out */
+	.rise{opacity:0;transform:translateY(8px);animation:riseIn var(--dur-base) var(--ease-exit) forwards;}
+	@keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+
+	/* 观测区 */
+	.hero
+	{
+		position:absolute;inset:0;
+		padding:3vh clamp(12px,2.4vw,32px) 2.5vh;
+		display:flex;flex-direction:column;
+		overflow:hidden;
+		opacity:0;visibility:hidden;
+	}
+	.hero.page-active{opacity:1;visibility:visible;}
+	/* 叠放切屏：当前向上淡出，下一从下向上显现；上滚反向 */
+	/* 切屏：短促硬朗 300ms ease，当前向上淡出 / 下一从下显现，上滚反向 */
+	.hero.out-up,.console.out-up{animation:pgOutUp var(--dur-base) var(--ease-standard) both;}
+	.hero.in-up,.console.in-up{animation:pgInUp var(--dur-base) var(--ease-exit) both;}
+	.hero.out-down,.console.out-down{animation:pgOutDown var(--dur-base) var(--ease-standard) both;}
+	.hero.in-down,.console.in-down{animation:pgInDown var(--dur-base) var(--ease-exit) both;}
+	@keyframes pgOutUp{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-12%);}}
+	@keyframes pgInUp{from{opacity:0;transform:translateY(12%);}to{opacity:1;transform:translateY(0);}}
+	@keyframes pgOutDown{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(12%);}}
+	@keyframes pgInDown{from{opacity:0;transform:translateY(-12%);}to{opacity:1;transform:translateY(0);}}
+	/* 等高线：贴右下角、被边缘截断（规范默认）。星图自带真实坐标网格，不再叠装饰网格 */
+	.hero::before
+	{
+		content:'';position:absolute;inset:0;pointer-events:none;
+		background:repeating-radial-gradient(ellipse at 88% 92%,transparent 0 42px,rgba(var(--signal-rgb),.045) 43px 44px);
+		-webkit-mask-image:linear-gradient(135deg,transparent 45%,#000 100%);
+		mask-image:linear-gradient(135deg,transparent 45%,#000 100%);
+	}
+	/* 分节标题：滑块从左擦入 → 文字淡入（规范标志性入场，各 300ms ease-out，错开 100ms） */
+	.hero-tag{position:relative;overflow:hidden;padding-left:16px;font:11px var(--font-latin);letter-spacing:4px;color:var(--ink-secondary);}
+	.hero-tag::before
+	{
+		content:'';position:absolute;left:0;top:0;bottom:0;width:8px;
+		background:var(--signal-deep);transform:translateX(-100%);
+		animation:sectionSlide var(--dur-base) var(--ease-exit) .1s both;
+	}
+	@keyframes sectionSlide{to{transform:translateX(0);}}
+	.hero-tag b{color:var(--signal);font-weight:500;}
+	/* 右侧编号沉为星图背景水印，随目标切换更新 */
+	.hero-corner
+	{
+		position:absolute;z-index:5;top:1vh;right:2vw;pointer-events:none;
+	}
+	.hero-corner .big{font:800 clamp(76px,16vw,190px)/1 var(--font-display);color:rgba(var(--signal-rgb),.10);letter-spacing:-.05em;}
+
+	/* 四角装饰 */
+	.corner{position:absolute;width:26px;height:26px;border-color:var(--cyan);opacity:.7;pointer-events:none;}
+	.corner.tl{top:3vh;left:3vw;border-top:1px solid;border-left:1px solid;}
+	.corner.tr{top:3vh;right:3vw;border-top:1px solid;border-right:1px solid;}
+	.corner.bl{bottom:5vh;left:3vw;border-bottom:1px solid;border-left:1px solid;}
+	.corner.br{bottom:5vh;right:3vw;border-bottom:1px solid;border-right:1px solid;}
+
+	/* 分割线：轴向展开 */
+	.frame-line{position:absolute;background:var(--cyan);opacity:.7;pointer-events:none;}
+	.frame-line.top{left:12%;right:10%;top:15%;height:1px;transform-origin:left center;animation:growX var(--dur-base) var(--ease-standard) .05s both;}
+	.frame-line.bottom{left:12%;right:10%;bottom:12%;height:1px;transform-origin:right center;animation:growX var(--dur-base) var(--ease-standard) .1s both;}
+	.frame-line.left{top:15%;bottom:12%;left:12%;width:1px;transform-origin:center top;animation:growY var(--dur-base) var(--ease-standard) .15s both;}
+	@keyframes growX{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+	@keyframes growY{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+
+	/* 星图 */
+	.chart-wrap
+	{
+		position:absolute;left:12%;right:10%;top:15%;bottom:12%;
+		border:1px solid var(--line);background:var(--panel-2);
+		overflow:hidden;
+	}
+	.chart-wrap::before
+	{
+		content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+		background:linear-gradient(180deg,rgba(var(--signal-rgb),.05),transparent 24%,transparent 76%,rgba(var(--signal-rgb),.05));
+	}
+	/* 星图：静态显示当前目标数据，不加任何进场/切换/扫描动画 */
+	.chart-wrap img
+	{
+		width:100%;height:100%;display:block;object-fit:cover;
+	}
+	.crosshair{position:absolute;inset:0;pointer-events:none;z-index:2;}
+	.crosshair::before,.crosshair::after{content:'';position:absolute;background:rgba(var(--signal-rgb),.16);}
+	.crosshair::before{left:50%;top:0;bottom:0;width:1px;}
+	.crosshair::after{top:50%;left:0;right:0;height:1px;}
+	.chart-note
+	{
+		position:absolute;left:16px;bottom:12px;z-index:4;
+		font:10px var(--mono);letter-spacing:2px;color:var(--dim);
+	}
+	.chart-note b{color:var(--cyan);font-weight:400;}
+	.chart-code
+	{
+		position:absolute;right:16px;top:12px;z-index:4;
+		font:10px var(--mono);letter-spacing:2px;color:var(--amber);
+	}
+	.ticks{position:absolute;left:16px;right:16px;top:12px;height:8px;z-index:4;
+		background:repeating-linear-gradient(90deg,rgba(var(--signal-rgb),.35) 0 1px,transparent 1px 40px);}
+	.cursor-read
+	{
+		position:absolute;z-index:5;pointer-events:none;
+		font:10px var(--mono);letter-spacing:1px;color:var(--cyan);
+		white-space:nowrap;
+		opacity:0;transition:opacity .2s;
+	}
+	.cursor-dot
+	{
+		position:absolute;z-index:5;width:9px;height:9px;pointer-events:none;
+		border:1px solid var(--amber);border-radius:50%;
+		transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;
+	}
+	.chart-wrap::after
+	{
+		content:'';position:absolute;z-index:4;pointer-events:none;
+		left:10px;right:10px;top:10px;bottom:10px;
+		background:
+			linear-gradient(var(--cyan),var(--cyan)) left top/14px 1px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) left top/1px 14px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) right top/14px 1px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) right top/1px 14px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) left bottom/14px 1px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) left bottom/1px 14px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) right bottom/14px 1px no-repeat,
+			linear-gradient(var(--cyan),var(--cyan)) right bottom/1px 14px no-repeat;
+		opacity:.6;
+	}
+
+	/* 控制台 */
+	.console
+	{
+		position:absolute;inset:0;padding:6vh clamp(20px,5vw,72px);
+		border-top:1px solid var(--line);
+		display:grid;grid-template-columns:minmax(240px,.9fr) minmax(320px,1.1fr);
+		gap:clamp(24px,5vw,72px);
+		background:linear-gradient(180deg,var(--surface),var(--surface-raised));
+		overflow:hidden;opacity:0;visibility:hidden;
+	}
+	.console.page-active{opacity:1;visibility:visible;}
+	.console::before
+	{
+		content:'02';position:absolute;right:3vw;top:2vh;
+		font:800 clamp(40px,6vw,84px)/1 var(--font-display);color:rgba(var(--signal-rgb),.05);letter-spacing:-.04em;pointer-events:none;
+	}
+	.console::after
+	{
+		content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+		background:repeating-linear-gradient(180deg,var(--cyan-dim) 0 6px,transparent 6px 14px);
+		pointer-events:none;
+	}
+	.console-head{font:700 clamp(22px,3vw,40px) var(--font-sans);letter-spacing:4px;color:var(--text);}
+	.console-head span{color:var(--cyan);}
+	.console-desc{margin-top:16px;font-size:13px;line-height:1.95;color:var(--dim);max-width:46ch;}
+	.mini-line{width:64px;height:2px;background:var(--cyan);margin:22px 0;}
+	.steps{margin-top:20px;display:flex;flex-direction:column;gap:10px;}
+	.step{display:flex;gap:14px;align-items:flex-start;font:11px var(--mono);color:var(--dim);line-height:1.6;}
+	.step i
+	{
+		flex:none;width:22px;height:22px;border:1px solid var(--line);
+		display:grid;place-items:center;font-style:normal;font-size:10px;color:var(--cyan);
+	}
+	.step b{display:block;color:var(--text);font-weight:400;letter-spacing:1px;margin-bottom:2px;}
+
+	form{display:flex;flex-direction:column;gap:16px;}
+	.field label
+	{
+		display:flex;justify-content:space-between;align-items:center;
+		font:10px var(--mono);letter-spacing:3px;color:var(--dim);margin-bottom:7px;
+	}
+	.field{position:relative;}
+	/* 聚焦线：墨线从左往右擦出 300ms，失焦缩回 200ms（规范：用裁切不用缩放） */
+	.field::after
+	{
+		content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
+		background:var(--signal);pointer-events:none;
+		clip-path:inset(0 100% 0 0);
+		transition:clip-path var(--dur-fast) var(--ease-standard);
+	}
+	.field:focus-within::after
+	{
+		clip-path:inset(0 0 0 0);
+		transition:clip-path var(--dur-base) var(--ease-standard);
+	}
+	.field label .req{color:var(--danger);}
+	.field input,.field select,.field textarea
+	{
+		width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);
+		color:var(--text);font:13px var(--mono);padding:11px 13px;outline:none;
+		transition:border-color var(--dur-fast) var(--ease-standard),background var(--dur-fast) var(--ease-standard);
+	}
+	.field input:focus,.field select:focus,.field textarea:focus
+	{
+		border-color:var(--signal);background:rgba(var(--signal-rgb),.04);
+	}
+	.field.invalid input,.field.invalid textarea{border-color:var(--danger);}
+	.field.invalid::after{display:none;}
+	.field .err{display:none;margin-top:5px;font:10px var(--mono);color:var(--red);letter-spacing:1px;}
+	.field.invalid .err{display:block;animation:errIn .35s ease;}
+	@keyframes errIn
+	{
+		0%{opacity:0;transform:translateX(-6px);}
+		60%{transform:translateX(3px);}
+		100%{opacity:1;transform:translateX(0);}
+	}
+	.field select
+	{
+		appearance:none;-webkit-appearance:none;
+		background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);
+		background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+		background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+		padding-right:32px;cursor:pointer;
+	}
+	.field select option{background:var(--panel);color:var(--text);}
+	.field textarea{resize:vertical;min-height:78px;}
+	.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+	.form-actions{display:flex;gap:12px;flex-wrap:wrap;}
+	.submit,.ghost
+	{
+		position:relative;border:1px solid var(--cyan);background:transparent;
+		color:var(--cyan);font:12px var(--mono);letter-spacing:4px;
+		padding:14px 20px;cursor:pointer;overflow:hidden;border-radius:4px;transition:color var(--dur-fast) var(--ease-standard),border-color var(--dur-fast) var(--ease-standard);
+	}
+	.submit::before
+	{
+		content:'';position:absolute;inset:0;background:var(--cyan);
+		transform:scaleX(0);transform-origin:right center;
+		transition:transform var(--dur-base) var(--ease-standard);z-index:-1;
+	}
+	.submit:disabled{opacity:.6;cursor:wait;border-color:var(--dim);color:var(--dim);}
+	.submit:disabled::before{display:none;}
+	.ghost{border-color:var(--line);color:var(--dim);}
+	.receipt
+	{
+		margin-top:8px;border-left:2px solid var(--amber);
+		background:rgba(var(--signal-rgb),.06);padding:14px 16px;
+		font:12px/1.8 var(--mono);color:var(--amber);display:none;position:relative;
+	}
+	/* 完成回执：整块从左擦入 300ms（规范 animate-wipe-in），不用上浮 */
+	.receipt.show{display:block;animation:wipeIn var(--dur-base) var(--ease-exit) both;}
+	@keyframes wipeIn{from{clip-path:inset(0 100% 0 0);opacity:.4;}to{clip-path:inset(0 0 0 0);opacity:1;}}
+	.field input:disabled{opacity:.72;cursor:not-allowed;background:rgba(0,0,0,.18);}
+	.sky-info iframe{height:168px;}
+	.receipt .copy
+	{
+		position:absolute;right:10px;top:10px;border:1px solid rgba(var(--signal-rgb),.4);
+		background:transparent;color:var(--amber);font:10px var(--mono);
+		padding:5px 9px;cursor:pointer;letter-spacing:1px;
+	}
+
+	.telemetry-frame{position:relative;border:1px solid var(--line);background:var(--surface);}
+	.telemetry-frame iframe
+	{
+		width:100%;height:320px;display:block;border:0;background:var(--surface);
+	}
+
+	/* 重力跟随：按钮朝光标方向轻微 3D 倾斜（终末地特性） */
+	.submit,.ghost,.copy,.rail-item
+	{
+		transform-style:preserve-3d;
+		transform:perspective(560px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+		will-change:transform;
+	}
+	.rail-item{transition:color .3s,background .3s,transform .28s ease;}
+	.submit,.ghost,.copy{transition:color .3s,border-color .3s,background .3s,transform .28s ease;}
+
+	/* 提示 */
+	.toast
+	{
+		position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:80;
+		border:1px solid var(--cyan);background:rgba(20,20,20,.96);
+		color:var(--cyan);font:11px var(--font-latin);letter-spacing:2px;
+		padding:12px 20px;opacity:0;visibility:hidden;border-radius:4px;
+		/* 规范轻提示：进场位移 300ms ease-out，退场只淡出 200ms */
+		transform:translate(-50%,8px);
+		transition:opacity var(--dur-fast) var(--ease-standard),transform var(--dur-fast) var(--ease-standard),visibility var(--dur-fast);
+	}
+	.toast.show
+	{
+		opacity:1;visibility:visible;transform:translate(-50%,0);
+		transition:opacity var(--dur-base) var(--ease-exit),transform var(--dur-base) var(--ease-exit),visibility 0s;
+	}
+
+	/* 按下：只换更深一档颜色，不缩小（规范） */
+	.submit:active{color:var(--ink-inverse);}
+	.submit:active::before{background:var(--signal-pressed);}
+	.ghost:active,.copy:active{color:var(--signal-pressed);border-color:var(--signal-pressed);}
+	.rail-item:active{background:var(--surface-muted);}
+	:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+	@media(max-width:900px)
+	{
+		:root{--rail-w:56px;}
+		.hud{padding-right:14px;}
+		.hud-logo{font-size:14px;letter-spacing:3px;}
+		.hud-stats .stat:nth-child(2){display:none;}
+		.console{grid-template-columns:1fr;}
+		.hero-corner .big{font-size:40px;}
+	}
+	@media(max-width:560px)
+	{
+		.rail{width:100%;height:50px;top:auto;bottom:0;flex-direction:row;justify-content:space-around;padding:0;gap:0;}
+		.rail::before{top:0;left:0;right:0;bottom:auto;}
+		.rail-mark,.rail-foot{display:none;}
+		.rail-item{width:auto;padding:0 12px;justify-content:center;}
+		.rail-item::before{left:8px;right:8px;top:auto;bottom:0;height:2px;width:auto;}
+		main{margin-left:0;height:calc(100vh - 56px);}
+		.hud{padding-left:14px;padding-right:10px;height:56px;gap:8px;}
+		.hud-logo{font-size:12px;letter-spacing:1px;white-space:nowrap;overflow:hidden;}
+		.hud-logo .glyph{display:none;}
+		.hud-logo b,.hud-logo{color:var(--text);}
+		.hud-stats{gap:10px;min-width:0;overflow:hidden;}
+		.hud-stats .stat:nth-child(3){display:none;}
+		.stat,.stat-v{min-width:56px;}
+		.hero{padding-top:4vh;padding-bottom:64px;}
+		.hero-corner{top:3vh;}
+		.corner.bl,.corner.br{bottom:70px;}
+		.field-row{grid-template-columns:1fr;}
+	}
+	/* 悬停只换色不上浮；套 hover:hover 避免触屏粘住悬停态（规范） */
+	@media (hover:hover)
+	{
+		.rail-item:hover{color:var(--ink);background:var(--surface-muted);}
+		.chart-wrap:hover .cursor-read{opacity:1;}
+		.chart-wrap:hover .cursor-dot{opacity:1;}
+		.submit:hover{color:var(--ink-inverse);}
+		.submit:hover::before{transform:scaleX(1);transform-origin:left center;}
+		.ghost:hover{border-color:var(--signal);color:var(--signal);}
+		.receipt .copy:hover{background:rgba(var(--signal-rgb),.15);}
+	}
+	@media print
+	{
+		body{background:#fff;color:#000;}
+		.boot,.rail,.toast{display:none!important;}
+		main{margin-left:0;height:auto;overflow:visible;}
+		.stage{height:auto;overflow:visible;}
+		.hero,.console{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;overflow:visible;padding:12px 0;border-color:#999;}
+		.chart-wrap{max-height:none;aspect-ratio:auto;}
+		.chart-wrap img{max-height:320px;}
+		.telemetry-frame iframe{height:220px;}
+		.console-head,.console-desc,.step b{color:#000;}
+		.receipt{border-color:#000;color:#000;background:none;}
+	}
+	/* 高对比模式：去掉纯装饰，选中态改用系统 Highlight（规范 forced-colors 章节） */
+	@media(forced-colors:active)
+	{
+		.hero::before,.console::before,.corner,.frame-line,.crosshair,.ticks,.chart-wrap::before{display:none!important;}
+		.rail-item.active{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight;}
+		.rail-item.active::before{background:HighlightText;}
+		:focus-visible{outline:2px solid Highlight;}
+	}
+	</style>
+</head>
+<body>
+
+	<div class="boot" id="boot" aria-hidden="true">
+		<div class="boot-mark">天空星图</div>
+		<div class="boot-sub">系统初始化</div>
+		<div class="boot-bar"><i></i></div>
+		<div class="boot-pct" id="bootPct">启动中 000%</div>
+	</div>
+
+	<header class="hud rise" style="animation-delay:1.7s">
+		<div class="hud-logo"><span class="glyph">⭐</span><b>天·球</b></div>
+		<div class="hud-stats">
+			<div class="stat"><span class="stat-k">观测点</span><span class="stat-v" id="sig">东京</span></div>
+			<div class="stat"><span class="stat-k">坐标</span><span class="stat-v amber" id="azi">35.68°N 139.65°E</span></div>
+			<div class="stat"><span class="stat-k">可见亮星</span><span class="stat-v" id="liveFeed">— 颗</span></div>
 		</div>
-<!-- 		<script>
-			var isload=document.querySelector(".bg");
+	</header>
+
+	<aside class="rail rise" style="animation-delay:1.8s" aria-label="页面导航">
+		<div class="rail-mark">⭐</div>
+		<div class="rail-item active" data-i="0" data-target="hero" role="button" tabindex="0"><span class="no">01</span></div>
+		<div class="rail-item" data-i="1" data-target="console" role="button" tabindex="0"><span class="no">02</span></div>
+		<div class="rail-foot">终端 01</div>
+	</aside>
+
+	<main>
+		<div class="stage" id="stage">
+		<section class="hero page-active" id="hero">
+			<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+			<div class="frame-line top"></div><div class="frame-line bottom"></div><div class="frame-line left"></div>
+			<div class="hero-tag rise" style="animation-delay:1.9s">模块 01 &nbsp;//&nbsp; <b id="heroPlace">东京上空观测</b></div>
+			<div class="hero-corner rise" style="animation-delay:1.9s">
+				<span class="big" id="heroNum">01</span>
+			</div>
+
+			<div class="chart-wrap rise" style="animation-delay:2s">
+				<img id="chart" alt="当前观测点上空真实星空图，按打开页面时刻的恒星时投影，含真实亮星与星座连线">
+				<div class="crosshair"></div>
+				<div class="ticks"></div>
+				<div class="chart-code" id="skyTime">系统时刻</div>
+				<div class="cursor-read" id="cursorRead">方位 000° / 高度 00°</div>
+				<div class="cursor-dot" id="cursorDot"></div>
+				<div class="chart-note"><span id="skyPlace">东京</span>上空 &nbsp;/&nbsp; 日期 <b id="skyDate">—</b> &nbsp;/&nbsp; <span id="skyCount">—</span></div>
+			</div>
+
+		</section>
+
+		<section class="console" id="console">
+			<div class="rise">
+				<div class="console-head">观测点</div>
+				<div class="mini-line"></div>
+				<p class="console-desc">选择七国首都，或手动填写经纬度。</p>
+				<div class="steps">
+					<div class="step"><i>01</i><span><b>选择地点</b>从七国首都中挑选，或选手动输入</span></div>
+					<div class="step"><i>02</i><span><b>核对坐标</b>十进制度：纬度 -90~90，经度 -180~180</span></div>
+					<div class="step"><i>03</i><span><b>提交更新</b>星图与下方星表信息同步刷新</span></div>
+				</div>
+				<div class="telemetry-frame sky-info" style="margin-top:16px">
+					<iframe id="skyInfo" title="当前观测地点真实星表信息" sandbox="" loading="lazy">星表信息需要启用 JavaScript 才能显示。</iframe>
+				</div>
+			</div>
+			<form id="calForm" class="rise" style="animation-delay:.12s" novalidate>
+				<div class="field" id="f-place">
+					<label>观测地点 <span class="req">*</span></label>
+					<select id="place">
+						<option value="beijing">中国 · 北京</option>
+						<option value="washington">美国 · 华盛顿</option>
+						<option value="london">英国 · 伦敦</option>
+						<option value="paris">法国 · 巴黎</option>
+						<option value="moscow">俄罗斯 · 莫斯科</option>
+						<option value="newdelhi">印度 · 新德里</option>
+						<option value="tokyo" selected>日本 · 东京</option>
+						<option value="custom">手动输入经纬度</option>
+					</select>
+				</div>
+				<div class="field-row">
+					<div class="field" id="f-lat">
+						<label>纬度 <span class="req">*</span></label>
+						<input id="lat" type="number" min="-90" max="90" step="any" value="35.6762" disabled aria-label="纬度，十进制度">
+						<span class="err">纬度需在 -90 ~ 90 之间</span>
+					</div>
+					<div class="field" id="f-lon">
+						<label>经度 <span class="req">*</span></label>
+						<input id="lon" type="number" min="-180" max="180" step="any" value="139.6503" disabled aria-label="经度，十进制度">
+						<span class="err">经度需在 -180 ~ 180 之间</span>
+					</div>
+				</div>
+				<div class="field">
+					<label>当前设定</label>
+					<input id="currentPlace" value="东京 / 35.68°N 139.65°E" disabled tabindex="-1">
+				</div>
+				<div class="form-actions">
+					<button class="submit" type="submit">更新星图</button>
+					<button class="ghost" type="button" id="resetBtn">重置</button>
+				</div>
+				<div class="receipt" id="receipt" role="status" aria-live="polite"></div>
+			</form>
+		</section>
+		</div>
+
+	</main>
+
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+	<script>
+	(function(){
+		'use strict';
+		var $ = function(s){return document.querySelector(s);};
+		var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+
+		/* 开机进度 */
+		var reduced=false; /* 忽略系统减少动态效果，强制播放动画 */
+		var pct=$('#bootPct'),bootTimer;
+		if(reduced)
+		{
+			pct.textContent='启动中 100%';
+			window.addEventListener('load',function(){$('#boot').classList.add('done');});
+		}
+		else
+		{
+			bootTimer=setInterval(function(){
+				var n=parseInt(pct.textContent.replace(/\D/g,''),10)||0;
+				n=Math.min(100,n+7);
+				pct.textContent='启动中 '+String(n).padStart(3,'0')+'%';
+				if(n>=100)clearInterval(bootTimer);
+			},150);
 			window.addEventListener('load',function(){
-				if(isload)
+				setTimeout(function(){$('#boot').classList.add('done');},1750);
+			});
+		}
+
+		/* ===== 东京塔真实星空数据（d3-celestial / 亮星表） ===== */
+		var SKY_STARS=[[101.287,-16.716,-1.44,"天狼星"],[95.988,-52.696,-0.62,"老人星"],[-146.085,19.182,-0.05,"大角星"],[-140.098,-60.834,-0.01,"南门二"],[-80.765,38.784,0.03,"织女星"],[79.172,45.998,0.08,"五车二"],[78.635,-8.202,0.18,"参宿七"],[114.826,5.225,0.4,"南河三"],[24.428,-57.237,0.45,"水委一"],[88.793,7.407,0.45,"参宿四"],[-149.044,-60.373,0.61,"马腹一"],[-62.304,8.868,0.76,"牛郎星"],[-173.35,-63.099,0.77,"十字架二"],[68.98,16.509,0.87,"毕宿五"],[-158.702,-11.161,0.98,"角宿一"],[-112.648,-26.432,1.06,"心宿二"],[116.329,28.026,1.16,"北河三"],[-15.587,-29.622,1.17,"北落师门"],[-168.07,-59.689,1.25,"十字架三"],[-49.642,45.28,1.25,"天津四"],[-140.104,-60.837,1.35,"半人马座 α2"],[152.093,11.967,1.36,"轩辕十四"],[104.656,-28.972,1.5,"弧矢七"],[113.649,31.888,1.58,"北河二"],[-172.208,-57.113,1.59,"十字架一"],[-96.598,-37.104,1.62,"尾宿八"],[81.283,6.35,1.64,"参宿五"],[81.573,28.608,1.65,"五车五"],[138.3,-69.717,1.67,"南船五"],[84.053,-1.202,1.69,"参宿二"],[-27.942,-46.961,1.73,"鹤一"],[85.19,-1.943,1.74,"参宿一"],[122.383,-47.337,1.75,"船帆座 γ2"],[-166.493,55.96,1.76,"玉衡"],[51.081,49.861,1.79,"天船三"],[-83.957,-34.385,1.79,"箕宿三"],[165.932,61.751,1.81,"天枢"],[107.098,-26.393,1.83,"弧矢一"],[-153.115,49.313,1.85,"摇光"],[125.629,-59.51,1.86,"海石一"],[-95.67,-42.998,1.86,"尾宿五"],[89.882,44.947,1.9,"五车三"],[-107.834,-69.028,1.91,"三角形三"],[99.428,16.399,1.93,"井宿三"],[131.176,-54.709,1.93,"船帆座 δ"],[-53.588,-56.735,1.94,"孔雀十一"],[37.955,89.264,1.97,"北极星"],[95.675,-17.956,1.98,"军市一"],[141.897,-8.659,1.99,"星宿一"],[31.793,23.462,2.01,"娄宿三"],[154.993,19.841,2.01,"獅子座 γ1"],[10.897,-17.987,2.04,"土司空"],[-76.184,-26.297,2.05,"斗宿四"],[-148.329,-36.37,2.06,"半人马座 θ"],[2.097,29.09,2.07,"壁宿二"],[17.433,35.621,2.07,"仙女座 β"],[86.939,-9.67,2.07,"猎戶座 κ"],[-137.324,74.156,2.07,"北极二"],[-19.333,-46.885,2.07,"天鶴座 β"],[-96.266,12.56,2.08,"侯"],[47.042,40.956,2.09,"英仙座 β"],[30.975,42.33,2.1,"仙女座 γ1"],[177.265,14.572,2.14,"五帝座一"],[14.177,60.717,2.15,"仙后座 γ"],[-169.621,-48.96,2.2,"库楼三"],[120.896,-40.003,2.21,"弧矢增三"],[139.273,-59.275,2.21,"船底座 ι"],[-126.328,26.715,2.22,"北冕座 α"],[136.999,-43.433,2.23,"船帆座 λ"],[-159.019,54.925,2.23,"大熊座 ζ"],[-54.443,40.257,2.23,"天鵝座 γ"],[10.127,56.537,2.24,"仙后座 α"],[-90.849,51.489,2.24,"天棓四"],[83.002,-0.299,2.25,"猎戶座 δ"],[2.295,59.15,2.28,"王良一"],[-155.028,-53.466,2.29,"半人马座 ε"],[-119.917,-22.622,2.29,"天蝎座 δ"],[-107.459,-34.293,2.29,"天蝎座 ε"],[-139.518,-47.388,2.3,"豺狼座 α"],[-141.123,-42.158,2.33,"半人马座 η"],[165.46,56.382,2.34,"大熊座 β"],[-138.753,27.074,2.35,"牧夫座 ε"],[-33.953,9.875,2.38,"危宿三"],[-94.378,-39.03,2.39,"天蝎座 κ"],[6.571,-42.306,2.4,"凤凰座 α"],[178.458,53.695,2.41,"大熊座 γ"],[-102.406,-15.725,2.43,"蛇夫座 η"],[-14.056,28.083,2.44,"室宿二"],[111.024,-29.303,2.45,"大犬座 η"],[-40.355,62.586,2.45,"仙王座 α"],[140.528,-55.011,2.47,"船帆座 κ"],[-48.447,33.97,2.48,"天鵝座 ε"],[-13.81,15.205,2.49,"室宿一"]];
+		var SKY_LINES=[["仙女座",[[[30.97,42.33],[17.43,35.62],[9.83,30.86],[2.1,29.09]],[[14.3,23.42],[11.83,24.27],[9.64,29.31],[9.83,30.86],[9.22,33.72],[-5.47,43.27],[-14.52,42.33]],[[-5.47,43.27],[-4.9,44.33],[-5.61,46.46]],[[17.43,35.62],[14.19,38.5],[12.45,41.08],[17.38,47.24],[24.5,48.63]],[[-4.9,44.33],[-3.49,46.42]]]],["唧筒座",[[[142.31,-35.95],[156.79,-31.07],[164.18,-37.14]]]],["寶瓶座",[[[-48.08,-9.5],[-46.84,-8.98],[-37.11,-5.57],[-28.55,-0.32],[-24.59,-1.39],[-22.79,-0.02],[-21.16,-0.12],[-16.85,-7.58],[-10.52,-9.18],[-12.64,-21.17]],[[-37.11,-5.57],[-28.39,-13.87]],[[-28.55,-0.32],[-25.79,-7.78]],[[-22.79,-0.02],[-23.68,1.38]],[[-9.26,-20.1],[-10.52,-9.18],[-4.56,-17.82]]]],["天鷹座",[[[-63.44,10.61],[-62.3,8.87],[-61.17,6.41],[-57.17,-0.82],[-61.88,1.01],[-68.63,3.11],[-73.65,13.86],[-62.3,8.87],[-68.63,3.11],[-73.44,-4.88]]]],["天壇座",[[[-105.34,-55.99],[-105.1,-53.16],[-97.04,-49.88],[-98.67,-55.53]]]],["白羊座",[[[42.5,27.26],[31.79,23.46],[28.66,20.81],[28.38,19.29]]]],["御夫座",[[[89.88,44.95],[79.17,46.0],[76.63,41.23],[74.25,33.17],[81.57,28.61],[89.93,37.21],[89.88,44.95],[89.88,54.28],[79.17,46.0],[75.49,43.82],[75.62,41.08]]]],["牧夫座",[[[-153.18,17.46],[-151.33,18.4],[-146.08,19.18],[-142.04,30.37],[-141.98,38.31],[-134.51,40.39],[-131.12,33.31],[-138.75,27.07],[-146.08,19.18],[-139.71,13.73]],[[-141.98,38.31],[-145.9,46.09],[-146.63,51.79],[-143.7,51.85],[-145.9,46.09]]]],["雕具座",[[[67.71,-44.95],[70.14,-41.86],[70.51,-37.14],[76.1,-35.48]]]],["鹿豹座",[[[74.32,53.75],[75.85,60.44],[73.51,66.34],[57.59,71.33],[57.38,65.53],[52.27,59.94]],[[73.51,66.34],[94.71,69.32],[105.02,76.98]]]],["巨蟹座",[[[134.62,11.86],[131.17,18.15],[130.82,21.47],[131.67,28.77]],[[131.17,18.15],[124.13,9.19]]]],["猎犬座",[[[-166.0,38.31],[-171.56,41.36]]]],["大犬座",[[[95.67,-17.96],[101.29,-16.72],[105.76,-23.83],[107.1,-26.39],[105.43,-27.93],[104.66,-28.97],[95.08,-30.06]],[[111.02,-29.3],[107.1,-26.39]],[[101.29,-16.72],[104.03,-17.05],[105.94,-15.63],[103.55,-12.04],[104.03,-17.05]]]],["小犬座",[[[114.83,5.22],[111.79,8.29]]]],["摩羯座",[[[-55.59,-12.51],[-54.75,-14.78],[-52.78,-17.81],[-48.48,-25.27],[-47.04,-26.92],[-38.33,-22.41],[-33.24,-16.13],[-34.98,-16.66],[-39.44,-16.83],[-43.51,-17.23],[-55.59,-12.51]]]],["船底座",[[[99.44,-43.2],[95.99,-52.7],[119.19,-52.98],[122.38,-47.34],[131.18,-54.71]]]],["仙后座",[[[28.6,63.67],[21.45,60.24],[14.18,60.72],[10.13,56.54],[2.29,59.15]]]],["半人马座",[[[170.25,-54.49],[-177.91,-50.72],[-172.99,-50.23],[-169.62,-48.96],[-155.03,-53.47],[-151.12,-47.29],[-152.6,-42.47],[-152.62,-41.69],[-148.33,-36.37],[-141.12,-42.16],[-135.21,-42.1]],[[-152.62,-41.69],[-159.85,-36.71]],[[-172.99,-50.23],[-177.09,-52.37]]]],["仙王座",[[[-52.6,62.99],[-48.68,61.84],[-40.36,62.59],[-34.12,58.78],[-26.24,57.04],[-27.29,58.2],[-22.71,58.42],[-17.58,66.2],[-5.16,77.63],[-37.84,70.56],[-40.36,62.59]],[[-37.84,70.56],[-17.58,66.2]]]],["鯨鱼座",[[[40.83,3.24],[38.97,5.59],[37.04,8.46],[41.24,10.11],[44.93,8.91],[45.57,4.09],[40.83,3.24],[39.87,0.33],[34.84,-2.98],[27.87,-10.34],[26.02,-15.94],[10.9,-17.99],[4.86,-8.82],[17.15,-10.18],[21.01,-8.18],[27.87,-10.34]]]],["天鴿座",[[[95.53,-33.44],[87.74,-35.77],[84.91,-34.07],[82.8,-35.47]],[[87.74,-35.77],[89.79,-42.82]]]],["后髮座",[[[-162.5,17.53],[-162.03,27.88],[-173.27,28.27]]]],["南冕座",[[[-75.32,-37.11],[-73.4,-37.06],[-72.63,-37.9],[-72.49,-39.34],[-72.91,-40.5],[-74.22,-42.1],[-77.6,-43.43],[-81.62,-42.31]]]],["北冕座",[[[-126.77,31.36],[-128.04,29.11],[-126.33,26.71],[-124.31,26.3],[-122.6,26.07],[-120.6,26.88],[-119.64,29.85]]]],["乌鴉座",[[[-177.9,-24.73],[-177.47,-22.62],[-176.05,-17.54],[-172.53,-16.52],[-171.4,-23.4],[-177.47,-22.62]]]],["巨爵座",[[[174.17,-9.8],[171.15,-10.86],[169.84,-14.78],[164.94,-18.3],[167.91,-22.83],[170.84,-18.78],[171.22,-17.68],[176.19,-18.35],[179.0,-17.15]],[[169.84,-14.78],[171.22,-17.68]]]],["天鵝座",[[[-41.77,30.23],[-48.45,33.97],[-54.44,40.26],[-63.76,45.13],[-67.57,51.73],[-70.72,53.37]],[[-49.64,45.28],[-54.44,40.26],[-60.92,35.08],[-67.32,27.96]]]],["海豚座",[[[-51.7,11.3],[-50.61,14.6],[-50.09,15.91],[-48.34,16.12],[-49.14,15.07],[-50.61,14.6]]]],["劍鱼座",[[[64.01,-51.49],[68.5,-55.05],[68.5,-55.05]]]],["天龙座",[[[-91.62,56.87],[-90.85,51.49],[-97.39,52.3],[-96.93,55.17],[-91.62,56.87],[-71.86,67.66],[-84.81,71.34],[-102.8,65.71],[-114.0,61.51],[-119.53,58.57],[-128.77,58.97],[-148.9,64.38],[-171.63,69.79],[172.85,69.33]],[[-84.81,71.34],[-84.74,72.73]],[[-71.86,67.66],[-62.96,70.27]]]],["小马座",[[[-41.04,5.25],[-41.38,10.01],[-42.41,10.13]]]],["波江座",[[[76.96,-5.09],[71.38,-3.25],[69.08,-3.35],[62.97,-6.84],[59.51,-13.51],[56.54,-12.1],[55.81,-9.76],[53.23,-9.46],[44.11,-8.9],[41.03,-13.86],[41.28,-18.57],[45.6,-23.62],[49.88,-21.76],[53.45,-21.63],[56.71,-23.25],[68.89,-30.56],[66.01,-34.02],[64.47,-33.8],[57.36,-36.2],[54.27,-40.27],[49.98,-43.07],[44.57,-40.3],[40.17,-39.86],[36.75,-47.7],[34.13,-51.51],[28.99,-51.61]]]],["天爐座",[[[48.02,-28.99],[42.27,-32.41],[31.12,-29.3]]]],["双子座",[[[93.72,22.51],[95.74,22.51],[100.98,25.13],[107.78,30.25],[113.65,31.89],[116.33,28.03],[113.98,26.9],[110.03,21.98],[106.03,20.57],[99.43,16.4],[101.32,12.9]],[[110.03,21.98],[109.52,16.54]]]],["天鶴座",[[[-14.78,-52.75],[-17.86,-51.32],[-19.33,-46.88],[-22.56,-43.75],[-27.94,-46.96],[-19.33,-46.88]],[[-22.68,-43.5],[-26.1,-41.35],[-28.47,-39.54],[-31.52,-37.36]]]],["武仙座",[[[-114.52,19.15],[-112.44,21.49],[-109.68,31.6],[-109.28,38.92],[-111.47,42.44],[-115.06,46.31],[-117.81,44.93],[-121.83,42.45]],[[-109.68,31.6],[-104.93,30.93]],[[-109.28,38.92],[-101.24,36.81]],[[-90.94,37.25],[-99.08,37.15],[-101.24,36.81],[-104.93,30.93],[-101.24,24.84],[-93.39,27.72],[-90.56,29.25],[-88.11,28.76]],[[-101.34,14.39],[-112.44,21.49]]]],["时钟座",[[[63.5,-42.29],[40.64,-50.8],[39.35,-52.54],[40.17,-54.55]]]],["長蛇座",[[[131.69,6.42],[132.11,5.84],[130.81,3.4],[129.69,3.34],[129.41,5.7],[131.69,6.42],[133.85,5.95],[138.59,2.31],[144.96,-1.14],[141.9,-8.66],[147.87,-14.85],[152.65,-12.35],[156.52,-16.84],[162.41,-16.19],[173.25,-31.86],[178.23,-33.91],[-160.27,-23.17],[-148.41,-26.68],[-137.43,-27.96]]]],["印第安座",[[[-50.61,-47.29],[-48.99,-51.92],[-30.52,-54.99],[-40.03,-53.45],[-50.61,-47.29]]]],["蝎虎座",[[[-24.11,52.23],[-22.18,50.28],[-22.62,47.71],[-24.74,46.54],[-22.38,43.12],[-19.87,44.28],[-22.62,47.71],[-23.87,49.48],[-24.11,52.23]],[[-22.38,43.12],[-26.53,39.71],[-26.01,37.75]]]],["獅子座",[[[152.09,11.97],[151.83,16.76],[154.99,19.84],[168.53,20.52],[177.26,14.57],[168.56,15.43],[152.09,11.97]],[[154.99,19.84],[154.17,23.42],[148.19,26.01],[146.46,23.77]]]],["小獅座",[[[151.86,35.24],[156.48,33.8],[163.33,34.21],[156.97,36.71],[151.86,35.24],[143.56,36.4]]]],["天兔座",[[[91.54,-14.94],[89.1,-14.17],[86.74,-14.82],[83.18,-17.82],[78.23,-16.21],[76.37,-22.37],[82.06,-20.76],[86.12,-22.45],[87.83,-20.88]],[[78.31,-12.94],[78.23,-16.21],[79.89,-13.18]]]],["天秤座",[[[-133.98,-25.28],[-137.28,-16.04],[-130.75,-9.38],[-126.12,-14.79],[-125.74,-28.14],[-125.34,-29.78]],[[-137.28,-16.04],[-126.12,-14.79]]]],["豺狼座",[[[-122.26,-33.63],[-125.06,-34.41],[-129.55,-36.26],[-129.66,-40.65],[-135.37,-43.13],[-139.52,-47.39],[-131.93,-52.1],[-130.37,-47.88],[-129.33,-44.69],[-126.21,-41.17],[-119.97,-38.4],[-118.35,-36.8]],[[-129.66,-40.65],[-126.21,-41.17]]]],["天貓座",[[[94.91,59.01],[104.32,58.42],[111.68,49.21],[125.71,43.19],[135.16,41.78],[139.71,36.8],[140.26,34.39]]]],["天琴座",[[[-78.81,37.61],[-78.91,39.61],[-80.77,38.78],[-78.81,37.61],[-76.37,36.9],[-75.26,32.69],[-77.48,33.36],[-78.81,37.61]]]],["顯微鏡座",[[[-47.51,-33.78],[-47.88,-43.99],[-39.81,-40.81],[-40.52,-32.17],[-44.68,-32.26],[-47.51,-33.78]]]],["麒麟座",[[[115.31,-9.55],[122.15,-2.98],[107.97,-0.49],[97.2,-7.03],[93.71,-6.27]],[[107.97,-0.49],[101.97,2.41],[95.94,4.59],[98.23,7.33],[100.24,9.9]]]],["矩尺座",[[[-118.38,-45.17],[-113.2,-47.55],[-115.04,-50.16],[-119.2,-49.23],[-118.38,-45.17]]]],["蛇夫座",[[[-90.24,-9.77],[-93.03,2.71],[-94.13,4.57],[-96.27,12.56],[-105.58,9.38],[-112.27,1.98],[-116.41,-3.69],[-115.42,-4.69],[-110.71,-10.57],[-102.41,-15.72]],[[-105.58,9.38],[-110.71,-10.57],[-112.22,-16.61],[-113.24,-18.46],[-113.97,-20.04],[-113.6,-23.45]],[[-94.13,4.57],[-102.41,-15.72],[-99.5,-25.0],[-98.16,-29.87]]]],["猎戶座",[[[91.89,14.77],[88.6,20.28],[90.98,20.14],[92.98,14.21],[90.6,9.65],[88.79,7.41],[81.28,6.35],[73.72,10.15]],[[74.64,1.71],[73.56,2.44],[72.8,5.61],[72.46,6.96],[72.65,8.9],[73.72,10.15],[74.09,13.51],[76.14,15.4],[77.42,15.6]],[[78.63,-8.2],[81.12,-2.4],[83.0,-0.3],[81.28,6.35],[83.78,9.93],[88.79,7.41],[85.19,-1.94],[86.94,-9.67]],[[85.19,-1.94],[84.05,-1.2],[83.0,-0.3]]]],["飞马座",[[[-27.5,33.18],[-19.25,30.22],[-14.06,28.08],[2.1,29.09],[3.31,15.18],[-13.81,15.21],[-18.33,12.17],[-19.63,10.83],[-27.45,6.2],[-33.95,9.88]],[[-13.81,15.21],[-14.06,28.08],[-17.5,24.6],[-18.37,23.57],[-28.25,25.35],[-33.84,25.64]]]],["英仙座",[[[56.08,32.29],[58.53,31.88],[59.74,35.79],[59.46,40.01],[56.3,42.58],[55.73,47.79],[54.12,48.19],[51.08,49.86],[46.2,53.51],[42.67,55.9],[43.56,52.76],[47.27,49.61],[47.37,44.86],[47.04,40.96],[47.82,39.61],[46.29,38.84],[44.69,39.66],[44.92,41.03],[47.04,40.96]],[[61.65,50.35],[63.72,48.41],[62.17,47.71],[55.73,47.79]],[[47.27,49.61],[41.05,49.23],[25.92,50.69]]]],["凤凰座",[[[6.57,-42.31],[16.52,-46.72],[22.09,-43.32],[22.81,-49.07],[17.1,-55.25],[16.52,-46.72],[2.35,-45.75],[6.57,-42.31]]]],["双鱼座",[[[18.44,24.58],[17.92,30.09],[19.87,27.26],[18.44,24.58],[17.86,21.03],[22.87,15.35],[26.35,9.16],[30.51,2.76],[28.39,3.19],[25.36,5.49],[22.55,6.14],[18.43,7.58],[15.74,7.89],[12.17,7.59],[-0.17,6.86],[-5.01,5.63],[-8.01,6.38],[-9.91,5.38],[-10.71,3.28],[-8.27,1.26],[-4.49,1.78],[-3.4,3.49],[-5.01,5.63]],[[-10.71,3.28],[-14.03,3.82]]]],["南鱼座",[[[-19.84,-27.04],[-15.59,-29.62],[-16.01,-32.54],[-16.87,-32.88],[-22.12,-32.35],[-27.9,-32.99],[-33.76,-33.03],[-33.07,-30.9],[-27.9,-32.99],[-19.84,-27.04]]]],["船尾座",[[[99.44,-43.2],[109.29,-37.1],[113.85,-28.37],[114.71,-26.8],[117.32,-24.86],[119.21,-22.88],[121.89,-24.3],[120.9,-40.0],[122.38,-47.34]],[[117.32,-24.86],[117.02,-25.94],[115.95,-28.95],[113.85,-28.37]]]],["罗盘座",[[[120.9,-40.0],[130.03,-35.31],[130.9,-33.19],[132.63,-27.71]]]],["天箭座",[[[-64.98,18.01],[-63.15,18.53],[-60.31,19.49]],[[-64.74,17.48],[-63.15,18.53]]]],["人马座",[[[-85.59,-36.76],[-83.96,-34.38],[-84.75,-29.83],[-83.01,-25.42],[-86.56,-21.06]],[[-69.34,-44.46],[-69.03,-40.62],[-74.35,-29.88],[-78.59,-26.99],[-83.01,-25.42]],[[-61.18,-41.87],[-60.07,-35.28],[-61.04,-26.3],[-65.82,-24.88],[-68.68,-24.51],[-71.11,-25.26],[-76.18,-26.3],[-78.59,-26.99],[-84.75,-29.83],[-88.55,-30.42],[-83.96,-34.38],[-74.35,-29.88],[-73.27,-27.67],[-76.18,-26.3],[-73.83,-21.74],[-72.56,-21.02],[-70.59,-18.95],[-69.58,-17.85],[-69.57,-15.96]],[[-73.83,-21.74],[-75.57,-21.11],[-76.46,-22.74],[-76.18,-26.3]]]],["天蝎座",[[[-120.29,-26.11],[-119.92,-22.62],[-118.64,-19.81]],[[-119.92,-22.62],[-114.7,-25.59],[-112.65,-26.43],[-111.03,-28.22],[-107.46,-34.29],[-107.03,-38.05],[-106.35,-42.36],[-101.96,-43.24],[-95.67,-43.0],[-93.1,-40.13],[-94.38,-39.03],[-96.6,-37.1]]]],["玉夫座",[[[14.65,-29.36],[-2.77,-28.13],[-10.29,-32.53],[-6.76,-37.82]]]],["盾牌座",[[[-81.2,-8.24],[-78.21,-4.75],[-79.43,-9.05],[-82.7,-14.57],[-81.2,-8.24]]]],["巨蛇座",[[[-123.45,15.42],[-124.61,19.67],[-122.82,18.14],[-120.89,15.66],[-123.45,15.42],[-126.3,10.54],[-123.93,6.43],[-122.3,4.48],[-116.41,-3.69]]]],["巨蛇座",[[[-102.41,-15.72],[-95.6,-15.4],[-90.24,-9.77],[-89.23,-8.18],[-84.67,-2.9],[-75.95,4.2]]]],["六分仪座",[[[151.98,-0.37],[148.13,-8.11],[157.37,-2.74],[157.57,-0.64]]]],["金牛座",[[[84.41,21.14],[68.98,16.51],[67.17,15.87],[64.95,15.63],[65.73,17.54],[67.15,19.18],[81.57,28.61]],[[64.95,15.63],[60.17,12.49],[51.79,9.73],[60.79,5.99]],[[51.79,9.73],[51.2,9.03],[54.22,0.4]]]],["望遠鏡座",[[[-87.19,-45.95],[-83.26,-45.97],[-82.79,-49.07]]]],["三角座",[[[28.27,29.58],[32.39,34.99],[34.33,33.85],[28.27,29.58]]]],["大熊座",[[[-176.14,57.03],[165.93,61.75],[165.46,56.38],[178.46,53.69],[-176.14,57.03],[-166.49,55.96],[-159.02,54.93],[-153.11,49.31]],[[178.46,53.69],[176.51,47.78],[169.62,33.09],[169.55,31.53]],[[176.51,47.78],[167.42,44.5],[155.58,41.5]],[[167.42,44.5],[154.27,42.91]],[[165.93,61.75],[142.88,63.06],[127.57,60.72],[147.75,59.04],[165.46,56.38]],[[165.46,56.38],[148.03,54.06],[143.21,51.68],[134.8,48.04]],[[135.91,47.16],[143.21,51.68]]]],["小熊座",[[[-123.99,77.79],[-115.62,75.76],[-129.82,71.83],[-137.32,74.16],[-123.99,77.79],[-108.51,82.04],[-96.95,86.59],[37.95,89.26]]]],["船帆座",[[[131.18,-54.71],[140.53,-55.01],[149.22,-54.57],[161.69,-49.42],[153.68,-42.12],[142.68,-40.47],[137.0,-43.43],[122.38,-47.34]]]],["处女座",[[[176.46,6.53],[177.67,1.76],[-175.02,-0.67],[-169.58,-1.45],[-162.51,-5.54],[-158.7,-11.16],[-146.0,-6.0],[-139.23,-5.66]],[[-164.46,10.96],[-166.1,3.4],[-169.58,-1.45]],[[-162.51,-5.54],[-156.33,-0.6],[-149.59,1.54],[-138.44,1.89]]]],["狐狸座",[[[-70.95,21.39],[-67.82,24.66],[-61.63,24.08],[-59.72,27.75],[-56.06,27.81]]]]];
+		var SKY_LABELS=[[0.75,43,"仙女座"],[156,-36,"唧筒座"],[-22.5,-5,"寶瓶座"],[-69,8,"天鷹座"],[42,22,"白羊座"],[82.5,37,"御夫座"],[-136.5,35,"牧夫座"],[73.5,-42,"雕具座"],[84,72,"鹿豹座"],[128.25,27,"巨蟹座"],[-168,43,"猎犬座"],[97.5,-26,"大犬座"],[109.5,5,"小犬座"],[-45,-22,"摩羯座"],[-6,55.5,"仙后座"],[-160.5,-40,"半人马座"],[-22.5,71,"仙王座"],[28.5,-5,"鯨鱼座"],[85.5,-39,"天鴿座"],[-166.5,24,"后髮座"],[-78,-40,"南冕座"],[-121.5,32,"北冕座"],[-174,-19.5,"乌鴉座"],[174.75,-15,"巨爵座"],[-52.5,50,"天鵝座"],[-51,6,"海豚座"],[-91.5,64,"天龙座"],[-39.75,11.5,"小马座"],[52.5,-18,"波江座"],[40.5,-28,"天爐座"],[107.25,23.5,"双子座"],[-18,-41.5,"天鶴座"],[-106.5,35,"武仙座"],[150,-22,"長蛇座"],[-18,47,"蝎虎座"],[159,15,"獅子座"],[157.5,30,"小獅座"],[88.5,-25,"天兔座"],[-129,-26,"天秤座"],[-131.25,-35,"豺狼座"],[121.5,49,"天貓座"],[-81,30,"天琴座"],[-43.5,-37,"顯微鏡座"],[114.75,-6,"麒麟座"],[-102,3,"蛇夫座"],[84,13,"猎戶座"],[-25.5,16,"飞马座"],[66,45,"英仙座"],[16.5,-43,"凤凰座"],[19.5,15,"双鱼座"],[-27,-29,"南鱼座"],[111,-46,"船尾座"],[132,-24,"罗盘座"],[-69,18,"天箭座"],[-67.5,-34,"人马座"],[-111,-38,"天蝎座"],[1.5,-33,"玉夫座"],[-78,-12.5,"盾牌座"],[-127.5,5,"巨蛇座"],[-79.5,3,"巨蛇座"],[157.5,-7,"六分仪座"],[54,15,"金牛座"],[27,34,"三角座"],[165,48,"大熊座"],[-133.5,68,"小熊座"],[143.25,-46,"船帆座"],[-160.5,-4,"处女座"],[-64.5,21,"狐狸座"]];
+
+		/* 星图：canvas 生成，东京塔上空真实星空（静态） */
+		var chart=$('#chart'),c=document.createElement('canvas');
+		c.width=1400;c.height=788;
+		var g=c.getContext('2d');
+		/* 星图：canvas 生成，当前观测点 + 打开时刻的真实星空（静态） */
+		var chart=$('#chart'),c=document.createElement('canvas');
+		c.width=1400;c.height=788;
+		var g=c.getContext('2d');
+		/* 观测点可切换；星图时刻 = 打开页面那一刻的系统时间，之后固定不变 */
+		var SKY_LAT=35.6762,SKY_LON=139.6503,SKY_NAME='东京';
+		var SKY_TIME=new Date();
+		function skyEpoch()
+		{
+			var y=SKY_TIME.getFullYear(),mo=SKY_TIME.getMonth()+1,d=SKY_TIME.getDate();
+			var hh=SKY_TIME.getHours(),mm=SKY_TIME.getMinutes();
+			var label=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+' '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+			return {jd:SKY_TIME.getTime()/86400000+2440587.5,label:label};
+		}
+		function fmtCoord(lat,lon)
+		{
+			return Math.abs(lat).toFixed(2)+'°'+(lat>=0?'N':'S')+'  '+Math.abs(lon).toFixed(2)+'°'+(lon>=0?'E':'W');
+		}
+		function altAz(ra,dec,jd,lat,lon)
+		{
+			if(lat===undefined)lat=SKY_LAT;
+			if(lon===undefined)lon=SKY_LON;
+			var gmst=(280.46061837+360.98564736629*(jd-2451545))%360;
+			if(gmst<0)gmst+=360;
+			var H=((gmst+lon-ra+540)%360)-180;
+			var phi=lat*Math.PI/180,dd=dec*Math.PI/180,hh=H*Math.PI/180;
+			var sinh=Math.sin(phi)*Math.sin(dd)+Math.cos(phi)*Math.cos(dd)*Math.cos(hh);
+			var h=Math.asin(Math.max(-1,Math.min(1,sinh)));
+			var ch=Math.cos(h);
+			var sinA=-Math.cos(dd)*Math.sin(hh)/ch;
+			var cosA=(Math.sin(dd)-Math.sin(phi)*sinh)/(Math.cos(phi)*ch);
+			var A=Math.atan2(sinA,cosA)*180/Math.PI;
+			if(A<0)A+=360;
+			return [h*180/Math.PI,A];
+		}
+		function draw()
+		{
+			var w=c.width,h=c.height;
+			var tm=skyEpoch(),jd=tm.jd;
+			var cx=w/2,cy=h/2,R=Math.min(h/2-34,360);
+			g.fillStyle='#141414';g.fillRect(0,0,w,h);
+			/* 圆外四角的刻度装饰 */
+			g.strokeStyle='rgba(255,250,0,.12)';g.lineWidth=1;
+			for(var q=0;q<4;q++)
+			{
+				var qx=q%2?w-40:40,qy=q<2?40:h-40;
+				g.beginPath();g.moveTo(qx+(q%2?-14:14),qy);g.lineTo(qx,qy);g.lineTo(qx,qy+(q<2?14:-14));g.stroke();
+			}
+			/* 方位刻度环 */
+			g.strokeStyle='rgba(255,250,0,.28)';g.lineWidth=1;
+			g.beginPath();g.arc(cx,cy,R+14,0,Math.PI*2);g.stroke();
+			for(var k=0;k<72;k++)
+			{
+				var ang=k*Math.PI/36,big=k%9===0;
+				g.strokeStyle=big?'rgba(255,250,0,.5)':'rgba(255,250,0,.18)';
+				g.lineWidth=big?1.5:1;
+				g.beginPath();
+				g.moveTo(cx+Math.cos(ang)*(R+4),cy+Math.sin(ang)*(R+4));
+				g.lineTo(cx+Math.cos(ang)*(R+(big?24:14)),cy+Math.sin(ang)*(R+(big?24:14)));
+				g.stroke();
+			}
+			/* 高度圈：30° / 60° */
+			g.setLineDash([4,6]);g.strokeStyle='rgba(255,250,0,.14)';g.lineWidth=1;
+			[30,60].forEach(function(alt)
+			{
+				g.beginPath();g.arc(cx,cy,(90-alt)/90*R,0,Math.PI*2);g.stroke();
+			});
+			g.setLineDash([]);
+			/* 地平圈 */
+			g.strokeStyle='rgba(255,250,0,.45)';g.lineWidth=1.5;
+			g.beginPath();g.arc(cx,cy,R,0,Math.PI*2);g.stroke();
+			/* 方位：北在上、东在右、南在下、西在左（仰望天空视角） */
+			g.fillStyle='rgba(255,250,0,.8)';g.font='18px "Space Grotesk",sans-serif';
+			g.textAlign='center';g.textBaseline='middle';
+			[['北',0,-1],['东',1,0],['南',0,1],['西',-1,0]].forEach(function(p)
+			{
+				g.fillText(p[0],cx+p[1]*(R+40),cy+p[2]*(R+40));
+			});
+			g.textAlign='left';g.textBaseline='alphabetic';
+			/* 投影函数：高度→半径，方位→屏幕坐标 */
+			function xy(ra,dec)
+			{
+				var aa=altAz(ra,dec,jd),alt=aa[0],A=aa[1];
+				if(alt<=0)return null;
+				var rr=(90-alt)/90*R,ar=A*Math.PI/180;
+				return [cx+Math.sin(ar)*rr,cy-Math.cos(ar)*rr];
+			}
+			/* 星座连线 */
+			g.strokeStyle='rgba(255,250,0,.30)';g.lineWidth=1;
+			SKY_LINES.forEach(function(con)
+			{
+				con[1].forEach(function(line)
 				{
-					setTimeout(function(){
-						isload.remove();
-					},4200);
+					var started=false;
+					g.beginPath();
+					line.forEach(function(pt)
+					{
+						var q=xy(pt[0],pt[1]);
+						if(!q){started=false;return;}
+						if(!started){g.moveTo(q[0],q[1]);started=true;}
+						else g.lineTo(q[0],q[1]);
+					});
+					g.stroke();
+				});
+			});
+			/* 亮星：星等越小越亮越大 */
+			var visible=visibleStars().length;
+			SKY_STARS.forEach(function(st)
+			{
+				var q=xy(st[0],st[1]);
+				if(!q)return;
+				var mag=st[2],rad=Math.max(1.2,3.2-mag*0.55);
+				g.fillStyle=mag<1.5?'rgba(255,250,0,.95)':'rgba(245,245,245,.85)';
+				g.beginPath();g.arc(q[0],q[1],rad,0,Math.PI*2);g.fill();
+				if(mag<=1.5&&st[3])
+				{
+					g.fillStyle='rgba(250,250,250,.9)';g.font='15px "Noto Sans SC",sans-serif';
+					g.fillText(st[3],q[0]+7,q[1]-6);
 				}
-			})
-		</script> -->
-	</body>
+			});
+			/* 星座名：取星座标记点，在地平线以上才标 */
+			g.fillStyle='rgba(255,250,0,.5)';g.font='14px "Noto Sans SC",sans-serif';
+			g.textAlign='center';
+			SKY_LABELS.forEach(function(lb)
+			{
+				var q=xy(lb[0],lb[1]);
+				if(q)g.fillText(lb[2].replace(/座$/,''),q[0],q[1]);
+			});
+			g.textAlign='left';
+			/* 左侧信息面板 */
+			g.fillStyle='rgba(255,250,0,.85)';g.font='17px "Space Grotesk",monospace';
+			g.fillText('观测点 / '+SKY_NAME,42,96);
+			g.fillStyle='rgba(179,179,179,.85)';g.font='14px "Space Grotesk",monospace';
+			g.fillText(fmtCoord(SKY_LAT,SKY_LON),42,116);
+			g.fillText('天球投影',42,136);
+			g.fillStyle='rgba(255,250,0,.85)';g.font='13px "Space Grotesk",monospace';
+			g.fillText(tm.label,42,176);
+			g.fillStyle='rgba(179,179,179,.85)';g.font='11px "Space Grotesk",monospace';
+			g.fillText('日期 '+tm.label,42,196);
+			g.fillText('可见亮星 '+visible+'颗 ',42,216);
+			/* 右侧：最亮的星 */
+			g.fillStyle='rgba(255,250,0,.85)';g.font='17px "Space Grotesk",monospace';
+			g.fillText('TOP 12',w-268,96);
+			g.font='14px "Noto Sans SC",sans-serif';
+			SKY_STARS.slice(0,12).forEach(function(st,i)
+			{
+				var q=xy(st[0],st[1]);
+				g.fillStyle=q?'rgba(245,245,245,.85)':'rgba(120,120,120,.45)';
+				g.fillText((i+1)+'. '+(st[3]||'—')+'  '+st[2].toFixed(2),w-268,118+i*22);
+			});
+			chart.src=c.toDataURL('image/jpeg',0.92);
+			return tm.label;
+		}
+		/* 同步所有界面读数：顶栏 / 星图注记 / iframe */
+		function visibleStars()
+		{
+			var jd=skyEpoch().jd;
+			return SKY_STARS.filter(function(st){return altAz(st[0],st[1],jd,SKY_LAT,SKY_LON)[0]>0;});
+		}
+		function refreshSkyInfo(label)
+		{
+			var vis=visibleStars(),n=vis.length;
+			var coord=fmtCoord(SKY_LAT,SKY_LON);
+			$('#sig').textContent=SKY_NAME;
+			$('#azi').textContent=coord;
+			$('#liveFeed').textContent=n+' 颗';
+			$('#skyDate').textContent=label;
+			$('#skyCount').textContent='可见 '+n+' 颗';
+			updateSkyInfo();
+		}
+		refreshSkyInfo(draw());
+
+		/* 星图光标：坐标读数跟随 */
+		var wrap=$('.chart-wrap'),cursorRead=$('#cursorRead'),cursorDot=$('#cursorDot');
+		wrap.addEventListener('mousemove',function(e)
+		{
+			var r=wrap.getBoundingClientRect();
+			var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+			/* 圆形天空图逆映射：画布坐标 → 方位角 / 高度角 */
+			var cw=1400,ch=788,cxx=cw/2,cyy=ch/2,rr=Math.min(ch/2-34,360);
+			var dx=px*cw-cxx,dy=py*ch-cyy,dist=Math.sqrt(dx*dx+dy*dy);
+			if(dist>rr)
+			{
+				cursorRead.textContent='地平线外';
+			}
+			else
+			{
+				var alt=Math.round(90-dist/rr*90);
+				var az=Math.round((Math.atan2(dx,-dy)*180/Math.PI+360)%360);
+				cursorRead.textContent='方位 '+az+'° / 高度 '+alt+'°';
+			}
+			cursorRead.style.left=Math.min(px*r.width+14,r.width-160)+'px';
+			cursorRead.style.top=Math.max(py*r.height-22,26)+'px';
+			cursorDot.style.left=px*r.width+'px';
+			cursorDot.style.top=py*r.height+'px';
+		});
+
+		/* 观测点星表信息 iframe：由当前地点真实亮星计算，静态无脚本 */
+		function escHtml(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+		function updateSkyInfo()
+		{
+			var jd=skyEpoch().jd;
+			var vis=SKY_STARS.map(function(st)
+			{
+				var aa=altAz(st[0],st[1],jd,SKY_LAT,SKY_LON);
+				return {name:st[3]||'—',mag:st[2],alt:aa[0],az:aa[1]};
+			}).filter(function(x){return x.alt>0;}).sort(function(a,b){return a.mag-b.mag;});
+			var rows=vis.slice(0,8).map(function(x,i)
+			{
+				return '<div class="row"><span class="k">'+(i+1)+'</span><span class="v">'+escHtml(x.name)+
+					'</span><span class="s">'+x.mag.toFixed(2)+' 等 / 方位 '+Math.round(x.az)+'° / 高度 '+Math.round(x.alt)+'°</span></div>';
+			}).join('');
+			var tm=skyEpoch();
+			$('#skyInfo').srcdoc=`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+				*{margin:0;padding:0;box-sizing:border-box}
+				html{scrollbar-width:none;-ms-overflow-style:none}::-webkit-scrollbar{width:0;height:0;display:none}
+				body{background:#141414;color:#b3b3b3;font:12px "Space Grotesk",Consolas,monospace;padding:16px}
+				.h{display:flex;justify-content:space-between;color:#fffa00;letter-spacing:2px;border-bottom:1px solid #383838;padding-bottom:10px;margin-bottom:12px}
+				.sub{color:#8a8a8a;font-size:10px;letter-spacing:1px;margin-bottom:14px;line-height:1.8}
+				.row{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid #383838;align-items:baseline}
+				.k{color:#fffa00;width:26px}.v{color:#fafafa;flex:1}.s{color:#b3b3b3;text-align:right;font-size:11px}
+				.cap{color:#8a8a8a;font-size:10px;letter-spacing:1px;margin:14px 0 8px}
+			</style></head><body>
+				<div class="h"><span>当前观测点星表</span><span>系统时刻</span></div>
+				<div class="sub">地点：__PLACE__<br>坐标：__COORD__<br>日期：__DATE__ · 地平线上亮星 __COUNT__ 颗</div>
+				<div class="cap">最亮 8 颗 / 星等 · 方位 · 高度 — d3-celestial 亮星表</div>
+				<div id="feed">__ROWS__</div>
+			</body></html>`.replace('__PLACE__',escHtml(SKY_NAME))
+				.replace('__COORD__',fmtCoord(SKY_LAT,SKY_LON))
+				.replace('__DATE__',tm.label)
+				.replace('__COUNT__',String(vis.length))
+				.replace('__ROWS__',rows);
+		}
+
+		/* 观测地点表单：七国首都 / 手动经纬度 → 重绘星图 */
+		var form=$('#calForm'),placeSel=$('#place'),latInput=$('#lat'),lonInput=$('#lon');
+		var CAPITALS=
+		{
+			beijing:{name:'北京',lat:39.9042,lon:116.4074},
+			washington:{name:'华盛顿',lat:38.9072,lon:-77.0369},
+			london:{name:'伦敦',lat:51.5074,lon:-0.1278},
+			paris:{name:'巴黎',lat:48.8566,lon:2.3522},
+			moscow:{name:'莫斯科',lat:55.7558,lon:37.6173},
+			newdelhi:{name:'新德里',lat:28.6139,lon:77.2090},
+			tokyo:{name:'东京',lat:35.6762,lon:139.6503}
+		};
+		function validNum(v,lo,hi){var n=parseFloat(v);return v!==''&&!isNaN(n)&&n>=lo&&n<=hi;}
+		function validate()
+		{
+			var ok=true;
+			var vLat=validNum(latInput.value,-90,90),vLon=validNum(lonInput.value,-180,180);
+			$('#f-lat').classList.toggle('invalid',!vLat);
+			$('#f-lon').classList.toggle('invalid',!vLon);
+			if(!vLat)ok=false;
+			if(!vLon)ok=false;
+			return ok;
+		}
+		placeSel.addEventListener('change',function()
+		{
+			var c=CAPITALS[placeSel.value];
+			if(c){latInput.value=c.lat;lonInput.value=c.lon;latInput.disabled=true;lonInput.disabled=true;}
+			else{latInput.value='';lonInput.value='';latInput.disabled=false;lonInput.disabled=false;}
+			$('#f-lat').classList.remove('invalid');$('#f-lon').classList.remove('invalid');
+		});
+		[latInput,lonInput].forEach(function(el){el.addEventListener('input',validate);});
+		form.addEventListener('submit',function(e)
+		{
+			e.preventDefault();
+			if(!validate()){toast('坐标检查 // 输入有误');return;}
+			SKY_LAT=parseFloat(latInput.value);SKY_LON=parseFloat(lonInput.value);
+			SKY_NAME=(CAPITALS[placeSel.value]||{name:'自定义观测点'}).name;
+			var label=draw();
+			refreshSkyInfo(label);
+			$('#heroPlace').textContent=SKY_NAME+'上空观测';
+			$('#skyPlace').textContent=SKY_NAME;
+			$('#currentPlace').value=SKY_NAME+' / '+fmtCoord(SKY_LAT,SKY_LON);
+			var box=$('#receipt');
+			box.innerHTML='[ 星图已更新 ]<br>地点 : '+escHtml(SKY_NAME)+'<br>坐标 : '+fmtCoord(SKY_LAT,SKY_LON)+
+				'<br>时刻 : '+label+'<br>状态 : <b>已按当地真实星空重绘</b>';
+			box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+			var btn=form.querySelector('.submit'),old=btn.innerHTML;
+			btn.disabled=true;btn.innerHTML='绘制中…';
+			setTimeout(function(){btn.disabled=false;btn.innerHTML=old;},420);
+			toast('星图已更新 // '+SKY_NAME);
+		});
+		$('#resetBtn').addEventListener('click',function()
+		{
+			placeSel.value='tokyo';latInput.value=35.6762;lonInput.value=139.6503;
+			latInput.disabled=true;lonInput.disabled=true;
+			$('#f-lat').classList.remove('invalid');$('#f-lon').classList.remove('invalid');
+			$('#receipt').classList.remove('show');
+			SKY_LAT=35.6762;SKY_LON=139.6503;SKY_NAME='东京';
+			refreshSkyInfo(draw());
+			$('#heroPlace').textContent='东京上空观测';$('#skyPlace').textContent='东京';
+			$('#currentPlace').value='东京 / 35.68°N 139.65°E';
+			toast('已恢复东京观测点');
+		});
+		/* 两屏叠放切屏：向上淡出 / 从下向上显现，上滚反向 */
+		var toastEl=$('#toast'),toastTimer;
+		var pages=$$('.hero, .console');
+		var items=$$('.rail-item');
+		var LAST=pages.length-1,DURATION=300;
+		var current=0,locked=false;
+		function setActive(i)
+		{
+			items.forEach(function(n){n.classList.toggle('active',+n.dataset.i===i);});
+		}
+		function switchPage(next,dir)
+		{
+			if(locked||next<0||next>LAST||next===current)return;
+			locked=true;
+			var from=pages[current],to=pages[next];
+			var outCls=dir>0?'out-up':'out-down';
+			var inCls=dir>0?'in-up':'in-down';
+			[from,to].forEach(function(el){el.classList.remove('out-up','out-down','in-up','in-down');});
+			void from.offsetWidth;
+			from.classList.add(outCls);
+			to.classList.add(inCls,'page-active');
+			setActive(next);
+			setTimeout(function()
+			{
+				from.classList.remove(outCls,'page-active');
+				to.classList.remove(inCls);
+				current=next;locked=false;
+			},DURATION);
+		}
+		function step(delta)
+		{
+			if(locked)return;
+			if(delta>0){if(current<LAST)switchPage(current+1,1);}
+			else{if(current>0)switchPage(current-1,-1);}
+		}
+		items.forEach(function(el,i)
+		{
+			el.addEventListener('click',function(){switchPage(i,i>current?1:-1);});
+			el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();switchPage(i,i>current?1:-1);}});
+		});
+		window.addEventListener('wheel',function(e)
+		{
+			e.preventDefault();
+			if(e.deltaY>0)step(1);
+			else if(e.deltaY<0)step(-1);
+		},{passive:false});
+		var touchY=null;
+		window.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY;},{passive:true});
+		window.addEventListener('touchmove',function(e)
+		{
+			e.preventDefault();
+			if(touchY===null||locked)return;
+			var dy=touchY-e.touches[0].clientY;
+			if(Math.abs(dy)<40)return;
+			step(dy>0?1:-1);touchY=e.touches[0].clientY;
+		},{passive:false});
+		document.addEventListener('keydown',function(e)
+		{
+			if(e.key==='Escape')
+			{
+				if(current>0)switchPage(0,-1);
+				return;
+			}
+			var tag=(e.target.tagName||'').toLowerCase();
+			if(tag==='input'||tag==='textarea'||tag==='select')return;
+			if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();step(1);}
+			else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();step(-1);}
+		});
+		setActive(0);
+
+		/* 重力跟随：所有按钮朝光标方向轻微 3D 倾斜（亲和光标，最大 8°） */
+		var tiltEls=$$('.submit,.ghost,.rail-item');
+		if(!reduced&&window.matchMedia&&window.matchMedia('(pointer:fine)').matches)
+		{
+			var tiltRAF=0,mx=0,my=0;
+			function applyTilt()
+			{
+				tiltRAF=0;
+				tiltEls.forEach(function(el)
+				{
+					if(el.offsetParent===null)return;/* 隐藏页跳过 */
+					var r=el.getBoundingClientRect();
+					if(!r.width||!r.height)return;
+					var dx=(mx-(r.left+r.width/2))/(r.width/2);
+					var dy=(my-(r.top+r.height/2))/(r.height/2);
+					var dist=Math.sqrt(dx*dx+dy*dy);
+					var k=Math.max(0,1-dist/2.2);/* 光标越远倾斜越弱 */
+					el.style.setProperty('--ry',(dx*k*8).toFixed(2)+'deg');
+					el.style.setProperty('--rx',(-dy*k*8).toFixed(2)+'deg');
+				});
+			}
+			window.addEventListener('mousemove',function(e)
+			{
+				mx=e.clientX;my=e.clientY;
+				if(!tiltRAF)tiltRAF=requestAnimationFrame(applyTilt);
+			},{passive:true});
+			document.addEventListener('mouseleave',function()
+			{
+				tiltEls.forEach(function(el){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');});
+			});
+		}
+
+		/* 提示 */
+		function toast(msg)
+		{
+			toastEl.textContent=msg;toastEl.classList.add('show');
+			clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+		}
+	})();
+	</script>
+</body>
 </html>
